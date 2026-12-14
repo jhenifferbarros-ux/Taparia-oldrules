@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
   <title>TAPARIA® — Jiu-Jitsu Brasileiro • Old School Old Rules</title>
 
-  <!-- Google Fonts: Inter, Space Grotesk & Cinzel (para o subtítulo clássico da logo) -->
+  <!-- Google Fonts: Inter, Space Grotesk & Cinzel -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -52,7 +53,6 @@
       overflow-x: hidden;
     }
 
-    /* Textura de Lona / Tecido Índigo Japonês (fiel ao fundo da logo oficial TAPARIA) */
     .canvas-indigo-bg {
       background-color: #132129;
       background-image:
@@ -63,7 +63,6 @@
         repeating-linear-gradient(90deg, rgba(244, 239, 230, 0.022) 0px, rgba(244, 239, 230, 0.022) 1px, transparent 1px, transparent 4px);
     }
 
-    /* Superfície Clara em Algodão Cru (respiro editorial na vitrine) */
     .cotton-surface {
       background-color: #F4EFE6;
       background-image:
@@ -72,15 +71,13 @@
       color: #111C22;
     }
 
-    /* Efeito Glassmorphism Índigo */
     .glass-indigo {
-      background: rgba(17, 28, 34, 0.78);
+      background: rgba(17, 28, 34, 0.82);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(244, 239, 230, 0.08);
     }
 
-    /* Top Bar Marquee */
     @keyframes marqueeTop {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -91,7 +88,6 @@
       animation: marqueeTop 38s linear infinite;
     }
 
-    /* Barra Lenta de Informações com Mascotes (60s) */
     @keyframes benefitsScroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -105,59 +101,32 @@
       animation-play-state: paused;
     }
 
-    /* Avaliações em Rolagem Contínua */
-    @keyframes reviewsScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    .animate-reviews {
-      display: flex;
-      width: max-content;
-      animation: reviewsScroll 48s linear infinite;
-    }
-    .animate-reviews:hover {
-      animation-play-state: paused;
-    }
-
-    /* Mascote Recortado com Fundo 100% Removido (PNG Transparente via Canvas) — Preto e Branco */
-    .mascot-cutout-light {
-      object-fit: contain;
-      filter: grayscale(100%) contrast(1.25) drop-shadow(0 0 1px rgba(255, 255, 255, 0.9)) drop-shadow(0 2px 4px rgba(17, 28, 34, 0.18));
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-      user-select: none;
-    }
-
-    /* Fallback Sprite da Imagem Oficial — Preto e Branco */
     .mascot-sprite {
       background-image: url('https://i.postimg.cc/ZRd7VJDT/Gemini-Generated-Image-1b0hkj1b0hkj1b0h.jpg');
       background-repeat: no-repeat;
       background-size: 204% 304%;
       mix-blend-mode: multiply;
       filter: grayscale(100%) contrast(1.25) brightness(1.04);
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       user-select: none;
     }
 
-    .mascot-cutout-light:hover,
-    .mascot-sprite:hover {
-      transform: scale(1.12) rotate(-3deg);
-    }
-
-    /* Zoom fotográfico editorial nos cards */
     .product-photo {
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      image-rendering: high-quality;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .product-card:hover .product-photo {
-      transform: scale(1.06);
+      transform: scale(1.03);
     }
 
-    /* Modo Macro no Quick View */
-    .macro-active {
-      transform: scale(1.85);
-      filter: contrast(1.14) saturate(1.08);
+    .stage-zoomed {
+      transform: scale(1.65);
+      cursor: zoom-out;
     }
 
-    /* Scrollbar discreta */
     ::-webkit-scrollbar {
       width: 7px;
       height: 7px;
@@ -176,17 +145,15 @@
 </head>
 <body class="canvas-indigo-bg min-h-screen antialiased selection:bg-terracotta selection:text-white">
 
-  <!-- 1. TOP BAR ANIMADA (MARQUEE) -->
+  <!-- 1. TOP BAR ANIMADA -->
   <div class="bg-terracotta text-white text-[11px] font-display font-semibold tracking-[0.18em] uppercase py-2 overflow-hidden border-b border-black/15">
     <div class="animate-marquee-top">
       <div class="flex items-center gap-10 px-5 shrink-0">
         <span>TAPARIA® // JIU-JITSU BRASILEIRO</span>
         <span>•</span>
-        <span>FRETE GRÁTIS ACIMA DE R$ 299</span>
+        <span>SEÇÃO FEMININA &amp; SEÇÃO MASCULINA</span>
         <span>•</span>
-        <span>PIX INSTANTÂNEO 5% OFF • ATÉ 5X SEM JUROS</span>
-        <span>•</span>
-        <span>COMBO CAMISETA + MOLETOM 10% OFF</span>
+        <span>CORES OFICIAIS DA MARCA</span>
         <span>•</span>
         <span>1ª TROCA EXPRESSA GRÁTIS</span>
         <span>•</span>
@@ -194,11 +161,9 @@
       <div class="flex items-center gap-10 px-5 shrink-0" aria-hidden="true">
         <span>TAPARIA® // JIU-JITSU BRASILEIRO</span>
         <span>•</span>
-        <span>FRETE GRÁTIS ACIMA DE R$ 299</span>
+        <span>SEÇÃO FEMININA &amp; SEÇÃO MASCULINA</span>
         <span>•</span>
-        <span>PIX INSTANTÂNEO 5% OFF • ATÉ 5X SEM JUROS</span>
-        <span>•</span>
-        <span>COMBO CAMISETA + MOLETOM 10% OFF</span>
+        <span>CORES OFICIAIS DA MARCA</span>
         <span>•</span>
         <span>1ª TROCA EXPRESSA GRÁTIS</span>
         <span>•</span>
@@ -206,42 +171,36 @@
     </div>
   </div>
 
-  <!-- 2. HEADER EDITORIAL EDGE-TO-EDGE (ESTILO STRICTLY + TAPARIA) -->
+  <!-- 2. HEADER -->
   <header class="sticky top-0 z-40 glass-indigo">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-      <!-- Navegação Esquerda (Desktop) -->
       <nav class="hidden lg:flex items-center gap-7 text-xs font-display font-medium tracking-[0.16em] uppercase text-cotton/85">
-        <a href="#vitrine" onclick="filterByCategory('all')" class="hover:text-terracotta transition-colors">Loja</a>
-        <a href="#colecoes" class="hover:text-terracotta transition-colors">Coleções</a>
-        <a href="#categorias" class="hover:text-terracotta transition-colors">Categorias</a>
-        <a href="#combo" class="text-terracotta-bright hover:text-white transition-colors">Combo · 10%</a>
-        <a href="#dna" class="hover:text-terracotta transition-colors">DNA</a>
+        <a href="#secao-feminina" onclick="closeProductTab()" class="hover:text-terracotta transition-colors">Feminino</a>
+        <a href="#secao-masculina" onclick="closeProductTab()" class="hover:text-terracotta transition-colors">Masculino</a>
+        <a href="#dna" onclick="closeProductTab()" class="hover:text-terracotta transition-colors">DNA Taparia</a>
       </nav>
 
-      <!-- Botão Menu Mobile -->
       <button onclick="toggleMobileMenu()" class="lg:hidden p-2 -ml-2 text-cotton hover:text-terracotta transition-colors" aria-label="Abrir menu">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h12" />
         </svg>
       </button>
 
-      <!-- Logo Centralizada no Header -->
-      <a href="#topo" class="flex items-center gap-2.5 group">
+      <a href="#topo" onclick="closeProductTab()" class="flex items-center gap-2.5 group">
         <svg class="w-6 h-6 text-terracotta transition-transform duration-300 group-hover:scale-110" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M32 5L7 50H37M44 50H57L32 5" stroke="currentColor" stroke-width="4.2" stroke-linecap="square" stroke-linejoin="miter"/>
         </svg>
         <span class="font-display font-bold text-lg sm:text-xl tracking-[0.26em] text-cotton group-hover:text-terracotta transition-colors">TAPARIA</span>
       </a>
 
-      <!-- Ações Direita: Busca, Favoritos, Sacola -->
-      <div class="flex items-center gap-2 sm:gap-4">
+      <div class="flex items-center gap-2 sm:gap-3">
         <button onclick="toggleSearchBar()" class="p-2 text-cotton/85 hover:text-terracotta transition-colors" aria-label="Buscar peças">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.35-5.15a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
           </svg>
         </button>
 
-        <button onclick="toggleFavoritesFilter()" id="fav-header-btn" class="relative p-2 text-cotton/85 hover:text-terracotta transition-colors" aria-label="Favoritos">
+        <button onclick="toggleFavoritesFilter()" class="relative p-2 text-cotton/85 hover:text-terracotta transition-colors" aria-label="Favoritos">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z" />
           </svg>
@@ -258,7 +217,7 @@
       </div>
     </div>
 
-    <!-- Barra de Busca Expansível -->
+    <!-- Busca -->
     <div id="search-bar" class="hidden border-t border-cotton/10 bg-void-deep/95 px-4 sm:px-8 py-3.5">
       <div class="max-w-3xl mx-auto flex items-center gap-3">
         <svg class="w-4 h-4 text-terracotta shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -268,7 +227,7 @@
           id="search-input"
           type="text"
           oninput="handleSearch(this.value)"
-          placeholder="Buscar por modelo ou cor (ex: Preta, Azul Marinho, Verde Musgo, Areia, Grafite, Moletom)..."
+          placeholder="Buscar por modelo ou cor (ex: Baby Look, Rashguard, Moletom, Branco, Preto, Azul Royal, Terracota)..."
           class="w-full bg-transparent text-sm text-cotton placeholder-cotton/45 focus:outline-none"
         />
         <button onclick="clearSearch()" class="text-xs font-display uppercase tracking-widest text-cotton/60 hover:text-terracotta">Limpar</button>
@@ -277,1058 +236,494 @@
 
     <!-- Menu Mobile -->
     <div id="mobile-menu" class="hidden lg:hidden border-t border-cotton/10 bg-void-deep/95 px-6 py-5 space-y-3 text-xs font-display uppercase tracking-[0.18em]">
-      <a href="#vitrine" onclick="filterByCategory('all'); toggleMobileMenu()" class="block py-1.5 text-cotton hover:text-terracotta">Loja Completa</a>
-      <a href="#vitrine" onclick="filterByCategory('camisetas'); toggleMobileMenu()" class="block py-1.5 text-cotton hover:text-terracotta">Camisetas</a>
-      <a href="#vitrine" onclick="filterByCategory('treino'); toggleMobileMenu()" class="block py-1.5 text-cotton hover:text-terracotta">Roupa de Treino</a>
-      <a href="#vitrine" onclick="filterByCategory('moletom'); toggleMobileMenu()" class="block py-1.5 text-cotton hover:text-terracotta">Moletons</a>
-      <a href="#colecoes" onclick="toggleMobileMenu()" class="block py-1.5 text-cotton hover:text-terracotta">As Coleções</a>
-      <a href="#combo" onclick="toggleMobileMenu()" class="block py-1.5 text-terracotta-bright">Combo · 10% OFF</a>
-      <a href="#dna" onclick="toggleMobileMenu()" class="block py-1.5 text-cotton hover:text-terracotta">DNA Taparia</a>
+      <a href="#secao-feminina" onclick="closeProductTab(); toggleMobileMenu()" class="block py-1.5 text-cotton hover:text-terracotta">Seção Feminina</a>
+      <a href="#secao-masculina" onclick="closeProductTab(); toggleMobileMenu()" class="block py-1.5 text-cotton hover:text-terracotta">Seção Masculina</a>
+      <a href="#dna" onclick="closeProductTab(); toggleMobileMenu()" class="block py-1.5 text-cotton hover:text-terracotta">DNA Taparia</a>
     </div>
   </header>
 
-  <!-- 3. HERO EDITORIAL COM LOGO OFICIAL CENTRALIZADA (SEM MASCOTES NO TOPO) -->
+  <!-- 3. HERO OFICIAL -->
   <section id="topo" class="relative overflow-hidden border-b border-cotton/10">
-    <!-- Fundo atmosférico limpo integrado ao Índigo Japonês (sem fotos com marcas) -->
-    <div class="absolute inset-0 pointer-events-none">
-      <div class="absolute inset-0 bg-gradient-to-b from-void/80 via-indigojp/40 to-void"></div>
-    </div>
-
-    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 pt-12 pb-12 sm:pt-20 sm:pb-16 text-center flex flex-col items-center">
-      <!-- Logo Oficial TAPARIA® 100% Centralizada no Topo -->
-      <div class="w-full max-w-[520px] mx-auto">
+    <div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-void/80 via-indigojp/40 to-void"></div>
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 pt-10 pb-10 sm:pt-14 sm:pb-14 text-center flex flex-col items-center">
+      <div class="w-full max-w-[460px] mx-auto">
         <svg viewBox="0 0 640 375" class="w-full h-auto drop-shadow-[0_14px_34px_rgba(0,0,0,0.48)]" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TAPARIA — Jiu-Jitsu Brasileiro Old School Old Rules">
-          <defs>
-            <filter id="distress-logo" x="-5%" y="-5%" width="110%" height="110%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" result="noise" />
-              <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.22 1" in="noise" result="alphaMask" />
-              <feComposite in="SourceGraphic" in2="alphaMask" operator="in" />
-            </filter>
-          </defs>
-
-          <g filter="url(#distress-logo)" fill="#E25E2E" stroke="#E25E2E">
-            <!-- Triângulo rústico superior com abertura pincelada na base direita -->
+          <g fill="#E25E2E" stroke="#E25E2E">
             <path d="M320 22 L205 186 L312 186" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="miter" fill="none" />
             <path d="M320 22 L435 186 L364 186" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="miter" fill="none" />
             <path d="M326 186 L347 186" stroke-width="3.2" stroke-dasharray="6 5" stroke-linecap="round" fill="none" />
-
-            <!-- Lettering geométrico stencil T A P A R i A -->
             <g stroke="none">
-              <!-- T -->
               <path d="M46 218 H118 L112 232 H89 V298 L75 282 V232 H52 Z" />
-              <!-- A -->
               <path d="M168 218 L211 298 H193 L168 250 L153 278 H172 L165 292 H127 Z" />
-              <!-- P -->
               <path d="M236 218 H286 C303 218 313 228 313 243 C313 258 303 268 286 268 H254 V298 L240 282 V232 H236 Z M254 232 V254 H284 C292 254 297 250 297 243 C297 236 292 232 284 232 Z" />
-              <!-- A -->
               <path d="M360 218 L403 298 H385 L360 250 L345 278 H364 L357 292 H319 Z" />
-              <!-- R -->
               <path d="M427 218 H477 C494 218 504 228 504 242 C504 254 497 263 485 266 L505 298 H487 L469 268 H445 V298 L431 282 V232 H427 Z M445 232 V254 H475 C483 254 488 250 488 243 C488 236 483 232 475 232 Z" />
-              <!-- i (com quadrado superior) -->
               <rect x="526" y="218" width="14" height="14" />
               <path d="M526 242 H540 V298 L526 282 Z" />
-              <!-- A -->
               <path d="M582 218 L625 298 H607 L582 250 L567 278 H586 L579 292 H541 Z" />
             </g>
-
-            <!-- Barra horizontal contínua -->
             <rect x="46" y="314" width="579" height="7" stroke="none" />
           </g>
-
-          <!-- Subtítulo Serifado Clássico -->
-          <text
-            x="335"
-            y="350"
-            text-anchor="middle"
-            fill="#E25E2E"
-            font-family="Cinzel, Georgia, serif"
-            font-size="19.5"
-            font-weight="700"
-            letter-spacing="5.8"
-          >JIUJITSU BRASILEIRO OLD SCHOOL OLD RULES</text>
+          <text x="335" y="350" text-anchor="middle" fill="#E25E2E" font-family="Cinzel, Georgia, serif" font-size="19.5" font-weight="700" letter-spacing="5.8">JIUJITSU BRASILEIRO OLD SCHOOL OLD RULES</text>
         </svg>
       </div>
 
-      <p class="mt-5 max-w-xl text-sm sm:text-base text-cotton/80 leading-relaxed">
-        Camisetas Heavyweight &amp; Baby Look, Rashguards Performance No-Gi e Moletons Canguru estruturados. Minimalista na frente, assinatura completa TAPARIA® nas costas.
-      </p>
-
-      <!-- Mosaico Assimétrico dos 3 Carros-Chefe (100% Peças Oficiais da Nova Coleção) -->
-      <div class="w-full mt-10 grid grid-cols-1 lg:grid-cols-12 gap-4 text-left">
-        <!-- Destaque Principal: Heavyweight Azul Royal (Cor Principal) -->
-        <div onclick="openQuickView(107)" class="lg:col-span-7 relative group cursor-pointer overflow-hidden rounded-xl h-[360px] sm:h-[440px] bg-[#E8E4DC]">
-          <div data-official-slot="6" class="w-full h-full"></div>
-          <div class="absolute inset-0 bg-gradient-to-t from-void-deep/90 via-void-deep/15 to-transparent pointer-events-none"></div>
-          <div class="absolute top-4 left-4">
-            <span class="bg-terracotta text-white text-[10px] font-display font-bold tracking-[0.18em] uppercase px-3 py-1 rounded-full">Destaque • Coleção Oficial</span>
-          </div>
-          <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
-            <div>
-              <p class="text-[11px] font-display uppercase tracking-[0.2em] text-terracotta-bright">Camisetas • 9 Cores</p>
-              <h2 class="font-display font-bold text-xl sm:text-2xl text-cotton mt-1">Camiseta Heavyweight Taparia — Azul Royal</h2>
-            </div>
-            <span class="shrink-0 text-xs font-display uppercase tracking-[0.16em] text-cotton/85 group-hover:text-terracotta transition-colors">Ver peça →</span>
-          </div>
-        </div>
-
-        <!-- 2 Destaques Empilhados à Direita: Baby Look Branco + Rashguard Preto -->
-        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
-          <div onclick="openQuickView(104)" class="relative group cursor-pointer overflow-hidden rounded-xl h-[212px] bg-[#E8E4DC]">
-            <div data-official-slot="3" class="w-full h-full"></div>
-            <div class="absolute inset-0 bg-gradient-to-t from-void-deep/90 via-void-deep/20 to-transparent pointer-events-none"></div>
-            <div class="absolute bottom-4 left-5 right-5 flex items-end justify-between">
-              <div>
-                <p class="text-[10px] font-display uppercase tracking-[0.18em] text-terracotta-bright">Camisetas • Destaque</p>
-                <h3 class="font-display font-bold text-base sm:text-lg text-cotton mt-0.5">Camiseta Baby Look Taparia — Branco</h3>
-              </div>
-              <span class="text-xs text-cotton/80 group-hover:text-terracotta">→</span>
-            </div>
-          </div>
-
-          <div onclick="openQuickView(103)" class="relative group cursor-pointer overflow-hidden rounded-xl h-[212px] bg-[#E8E4DC]">
-            <div data-official-slot="2" class="w-full h-full"></div>
-            <div class="absolute inset-0 bg-gradient-to-t from-void-deep/90 via-void-deep/20 to-transparent pointer-events-none"></div>
-            <div class="absolute bottom-4 left-5 right-5 flex items-end justify-between">
-              <div>
-                <p class="text-[10px] font-display uppercase tracking-[0.18em] text-terracotta-bright">Roupa de Treino • No-Gi</p>
-                <h3 class="font-display font-bold text-base sm:text-lg text-cotton mt-0.5">Rashguard Treino Performance — Preto</h3>
-              </div>
-              <span class="text-xs text-cotton/80 group-hover:text-terracotta">→</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. BARRA LENTA DE INFORMAÇÕES COM OS NOVOS MASCOTES (SEM CAIXAS DE TEXTO) -->
-  <section class="cotton-surface border-b border-void/10 py-5 overflow-hidden" aria-label="Benefícios TAPARIA">
-    <div id="benefits-grid" class="animate-benefits-slow items-center">
-      <!-- Renderizado dinamicamente via JS com os mascotes recortados sem fundo -->
-    </div>
-  </section>
-
-  <!-- 5. VITRINE PRINCIPAL CLARA (ALGODÃO CRU) — 3 FILEIRAS + BOTÃO VER MAIS -->
-  <section id="vitrine" class="cotton-surface py-14 sm:py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8">
-      <!-- Barra de Filtros Direta em Cápsulas -->
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-8 border-b border-void/10">
-        <!-- Filtro de Categoria Principal -->
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="filterByCategory('all')" data-cat="all" class="cat-btn px-4 py-2 rounded-full text-xs font-display font-semibold uppercase tracking-[0.14em] transition-all">
-            Todas
-          </button>
-          <button onclick="filterByCategory('camisetas')" data-cat="camisetas" class="cat-btn px-4 py-2 rounded-full text-xs font-display font-semibold uppercase tracking-[0.14em] transition-all">
-            Camisetas
-          </button>
-          <button onclick="filterByCategory('treino')" data-cat="treino" class="cat-btn px-4 py-2 rounded-full text-xs font-display font-semibold uppercase tracking-[0.14em] transition-all">
-            Roupa de Treino
-          </button>
-          <button onclick="filterByCategory('moletom')" data-cat="moletom" class="cat-btn px-4 py-2 rounded-full text-xs font-display font-semibold uppercase tracking-[0.14em] transition-all">
-            Moletons
-          </button>
-        </div>
-
-        <!-- Filtro por Linha -->
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="filterByLine('all')" data-line="all" class="line-btn px-3.5 py-1.5 rounded-full text-[11px] font-display font-semibold uppercase tracking-[0.14em] transition-all">
-            Todos os Cortes
-          </button>
-          <button onclick="filterByLine('Camisetas')" data-line="Camisetas" class="line-btn px-3.5 py-1.5 rounded-full text-[11px] font-display font-semibold uppercase tracking-[0.14em] transition-all">
-            Essenciais
-          </button>
-          <button onclick="filterByLine('Roupa de Treino')" data-line="Roupa de Treino" class="line-btn px-3.5 py-1.5 rounded-full text-[11px] font-display font-semibold uppercase tracking-[0.14em] transition-all">
-            Treino &amp; No-Gi
-          </button>
-          <button onclick="filterByLine('Moletons')" data-line="Moletons" class="line-btn px-3.5 py-1.5 rounded-full text-[11px] font-display font-semibold uppercase tracking-[0.14em] transition-all">
-            Moletons
-          </button>
-          <button onclick="openColorChartModal()" class="px-3.5 py-1.5 rounded-full text-[11px] font-display font-semibold uppercase tracking-[0.12em] bg-indigojp text-cotton hover:bg-terracotta transition-all flex items-center gap-1.5" title="Abrir prancha oficial com as 9 cores da coleção">
-            <span>Paleta 9 Cores</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Indicador de Filtro Ativo (Busca / Favoritos) -->
-      <div id="active-filter-banner" class="hidden mt-5 flex items-center justify-between bg-void/5 px-4 py-2.5 rounded-lg text-xs text-void/80">
-        <span id="active-filter-text"></span>
-        <button onclick="resetAllFilters()" class="font-display font-semibold uppercase tracking-wider text-terracotta hover:underline">Limpar filtros</button>
-      </div>
-
-      <!-- Grid de Produtos (4 colunas no desktop = vitrine fiel às imagens com Frente + Costas nos modelos) -->
-      <div id="catalog-grid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7">
-        <!-- Renderizado via JS -->
-      </div>
-
-      <!-- Botão Ver Mais / Ver Menos da Vitrine -->
-      <div id="catalog-more-wrap" class="hidden mt-12 text-center">
-        <button
-          id="catalog-more-btn"
-          onclick="toggleShowAllProducts()"
-          class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-void hover:bg-terracotta text-cotton font-display font-semibold text-xs uppercase tracking-[0.18em] transition-all shadow-lg shadow-void/15"
-        >
-          Ver mais peças
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. AS COLEÇÕES (PÔSTERES VERTICAIS ESTILO STRICTLY) -->
-  <section id="colecoes" class="py-16 sm:py-24 border-t border-cotton/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-        <div>
-          <p class="text-xs font-display font-semibold uppercase tracking-[0.22em] text-terracotta">Três Frentes, Um Só Tatame</p>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl text-cotton mt-1">As Coleções</h2>
-        </div>
-        <a href="#vitrine" onclick="resetAllFilters()" class="text-xs font-display uppercase tracking-[0.18em] text-cotton/75 hover:text-terracotta transition-colors">
-          Ver todo o catálogo →
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <a href="#secao-feminina" onclick="closeProductTab()" class="px-6 py-3 rounded-full bg-terracotta hover:bg-terracotta-bright text-white font-display font-semibold text-xs uppercase tracking-[0.18em] transition-all shadow-lg shadow-terracotta/25">
+          Seção Feminina
+        </a>
+        <a href="#secao-masculina" onclick="closeProductTab()" class="px-6 py-3 rounded-full bg-cotton/10 hover:bg-cotton/20 border border-cotton/20 text-cotton font-display font-semibold text-xs uppercase tracking-[0.18em] transition-all">
+          Seção Masculina
         </a>
       </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Coleção 1 -->
-        <div onclick="jumpToCategory('camisetas')" class="group relative cursor-pointer overflow-hidden rounded-xl h-[430px] bg-[#E8E4DC]">
-          <div data-official-slot="0" class="w-full h-full"></div>
-          <div class="absolute inset-0 bg-gradient-to-t from-void-deep via-void-deep/30 to-transparent pointer-events-none"></div>
-          <div class="absolute bottom-6 left-6 right-6">
-            <span class="text-[10px] font-display uppercase tracking-[0.2em] text-terracotta-bright">01 / Essencial</span>
-            <h3 class="font-display font-bold text-2xl text-cotton mt-1">Camisetas Heavyweight &amp; Baby Look</h3>
-            <p class="text-xs text-cotton/80 mt-2 leading-relaxed">Triângulo minimalista no peito esquerdo e logo completo TAPARIA® nas costas nas 9 cores da coleção.</p>
-            <span class="inline-block mt-4 text-[11px] font-display font-semibold uppercase tracking-[0.18em] text-terracotta-bright group-hover:translate-x-1 transition-transform">Ver coleção →</span>
-          </div>
-        </div>
-
-        <!-- Coleção 2 -->
-        <div onclick="jumpToCategory('treino')" class="group relative cursor-pointer overflow-hidden rounded-xl h-[430px] bg-[#E8E4DC]">
-          <div data-official-slot="5" class="w-full h-full"></div>
-          <div class="absolute inset-0 bg-gradient-to-t from-void-deep via-void-deep/30 to-transparent pointer-events-none"></div>
-          <div class="absolute bottom-6 left-6 right-6">
-            <span class="text-[10px] font-display uppercase tracking-[0.2em] text-terracotta-bright">02 / Tatame &amp; No-Gi</span>
-            <h3 class="font-display font-bold text-2xl text-cotton mt-1">Rashguards Performance</h3>
-            <p class="text-xs text-cotton/80 mt-2 leading-relaxed">Compressão manga longa com costuras anatômicas anti-atrito feitas para suportar o rola pesado.</p>
-            <span class="inline-block mt-4 text-[11px] font-display font-semibold uppercase tracking-[0.18em] text-terracotta-bright group-hover:translate-x-1 transition-transform">Ver coleção →</span>
-          </div>
-        </div>
-
-        <!-- Coleção 3 -->
-        <div onclick="jumpToCategory('moletom')" class="group relative cursor-pointer overflow-hidden rounded-xl h-[430px] bg-[#E8E4DC]">
-          <div data-official-slot="1" class="w-full h-full"></div>
-          <div class="absolute inset-0 bg-gradient-to-t from-void-deep via-void-deep/30 to-transparent pointer-events-none"></div>
-          <div class="absolute bottom-6 left-6 right-6">
-            <span class="text-[10px] font-display uppercase tracking-[0.2em] text-terracotta-bright">03 / Pós-Treino</span>
-            <h3 class="font-display font-bold text-2xl text-cotton mt-1">Moletons Canguru</h3>
-            <p class="text-xs text-cotton/80 mt-2 leading-relaxed">Capuz duplo, interior flanelado e modelagem encorpada com triângulo no peito e estampa nas costas.</p>
-            <span class="inline-block mt-4 text-[11px] font-display font-semibold uppercase tracking-[0.18em] text-terracotta-bright group-hover:translate-x-1 transition-transform">Ver coleção →</span>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- 7. COMPRE POR CATEGORIA + BANNER COMBO 10% OFF -->
-  <section id="categorias" class="pb-16 sm:pb-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div onclick="jumpToCategory('camisetas')" class="group relative cursor-pointer overflow-hidden rounded-xl h-[280px] sm:h-[310px] bg-[#E8E4DC]">
-          <div data-official-slot="6" class="w-full h-full"></div>
-          <div class="absolute inset-0 bg-gradient-to-t from-void-deep/90 via-void-deep/25 to-transparent pointer-events-none"></div>
-          <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between">
-            <div>
-              <p class="text-[11px] font-display uppercase tracking-[0.2em] text-terracotta-bright">9 Cores Disponíveis</p>
-              <h3 class="font-display font-bold text-xl sm:text-2xl text-cotton mt-1">Camisetas</h3>
-            </div>
-            <span class="px-3.5 py-1.5 rounded-full bg-cotton/10 backdrop-blur-sm border border-cotton/20 text-[11px] font-display uppercase tracking-widest text-cotton group-hover:bg-terracotta group-hover:border-terracotta transition-all">Explorar</span>
-          </div>
-        </div>
-
-        <div onclick="jumpToCategory('treino')" class="group relative cursor-pointer overflow-hidden rounded-xl h-[280px] sm:h-[310px] bg-[#E8E4DC]">
-          <div data-official-slot="2" class="w-full h-full"></div>
-          <div class="absolute inset-0 bg-gradient-to-t from-void-deep/90 via-void-deep/25 to-transparent pointer-events-none"></div>
-          <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between">
-            <div>
-              <p class="text-[11px] font-display uppercase tracking-[0.2em] text-terracotta-bright">9 Cores Disponíveis</p>
-              <h3 class="font-display font-bold text-xl sm:text-2xl text-cotton mt-1">Roupa de Treino</h3>
-            </div>
-            <span class="px-3.5 py-1.5 rounded-full bg-cotton/10 backdrop-blur-sm border border-cotton/20 text-[11px] font-display uppercase tracking-widest text-cotton group-hover:bg-terracotta group-hover:border-terracotta transition-all">Explorar</span>
-          </div>
-        </div>
-
-        <div onclick="jumpToCategory('moletom')" class="group relative cursor-pointer overflow-hidden rounded-xl h-[280px] sm:h-[310px] bg-[#E8E4DC]">
-          <div data-official-slot="4" class="w-full h-full"></div>
-          <div class="absolute inset-0 bg-gradient-to-t from-void-deep/90 via-void-deep/25 to-transparent pointer-events-none"></div>
-          <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between">
-            <div>
-              <p class="text-[11px] font-display uppercase tracking-[0.2em] text-terracotta-bright">9 Cores Disponíveis</p>
-              <h3 class="font-display font-bold text-xl sm:text-2xl text-cotton mt-1">Moletons</h3>
-            </div>
-            <span class="px-3.5 py-1.5 rounded-full bg-cotton/10 backdrop-blur-sm border border-cotton/20 text-[11px] font-display uppercase tracking-widest text-cotton group-hover:bg-terracotta group-hover:border-terracotta transition-all">Explorar</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Banner Combo 10% OFF -->
-      <div id="combo" class="relative overflow-hidden rounded-xl bg-gradient-to-r from-indigojp via-indigojp-light/80 to-void-deep border border-terracotta/40 p-7 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-        <div class="max-w-2xl">
-          <span class="inline-block bg-terracotta text-white text-[10px] font-display font-bold uppercase tracking-[0.2em] px-3 py-1 rounded-full">Combo Tatame · 10% OFF</span>
-          <h3 class="font-display font-bold text-2xl sm:text-3xl text-cotton mt-3">Monte seu Kit: Heavyweight + Moletom Canguru</h3>
-          <p class="text-sm text-cotton/80 mt-2">
-            Adicione nosso kit oficial (<strong>Camiseta Heavyweight Azul Royal</strong> + <strong>Moletom Canguru Índigo Japonês</strong>) direto na sacola com frete grátis garantido e desconto imediato no PIX.
-          </p>
-        </div>
-        <button onclick="addComboBundle()" class="shrink-0 bg-terracotta hover:bg-terracotta-bright text-white px-7 py-3.5 rounded-full font-display font-semibold text-xs uppercase tracking-[0.18em] transition-all shadow-xl shadow-terracotta/25">
-          Adicionar Combo à Sacola →
-        </button>
-      </div>
-    </div>
+  <!-- 4. FAIXA DE BENEFÍCIOS -->
+  <section class="cotton-surface border-b border-void/10 py-4 overflow-hidden">
+    <div id="benefits-grid" class="animate-benefits-slow items-center"></div>
   </section>
 
-  <!-- 8. PROVA SOCIAL EM ROLAGEM CONTÍNUA (ALGODÃO CRU) -->
-  <section class="cotton-surface py-14 sm:py-18 border-y border-void/10 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
-      <div>
-        <p class="text-xs font-display font-semibold uppercase tracking-[0.22em] text-terracotta">Aprovado no Tatame</p>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-void mt-1">Quem treina, veste TAPARIA®</h2>
-      </div>
-      <div class="flex flex-wrap items-center gap-6 sm:gap-10 text-void">
-        <div>
-          <div class="font-display font-bold text-2xl">4.9 ★</div>
-          <div class="text-[11px] uppercase tracking-wider text-void/65">Avaliação verificada</div>
-        </div>
-        <div>
-          <div class="font-display font-bold text-2xl">100%</div>
-          <div class="text-[11px] uppercase tracking-wider text-void/65">Algodão Penteado</div>
-        </div>
-        <div>
-          <div class="font-display font-bold text-2xl">27 UFs</div>
-          <div class="text-[11px] uppercase tracking-wider text-void/65">Entregas no Brasil</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Carrossel contínuo de avaliações -->
-    <div class="animate-reviews">
-      <div class="flex items-stretch gap-5 px-2.5 shrink-0">
-        <article class="w-[320px] sm:w-[360px] bg-white/80 border border-void/10 rounded-xl p-6 shrink-0">
-          <div class="text-terracotta text-xs tracking-widest">★★★★★</div>
-          <p class="text-sm text-void/85 mt-3 leading-relaxed">"Gola firme de verdade, não esgarça depois de lavar. Comprei a camiseta lisa preta e a branca — corte impecável sem precisar de estampa."</p>
-          <div class="mt-4 pt-3 border-t border-void/10 flex items-center justify-between text-xs">
-            <span class="font-display font-bold text-void">Rafael Mendes C.</span>
-            <span class="text-void/60">Faixa Preta • SP</span>
-          </div>
-        </article>
-        <article class="w-[320px] sm:w-[360px] bg-white/80 border border-void/10 rounded-xl p-6 shrink-0">
-          <div class="text-terracotta text-xs tracking-widest">★★★★★</div>
-          <p class="text-sm text-void/85 mt-3 leading-relaxed">"O moletom canguru simples preto virou uniforme pós-treino. Caimento estruturado perfeito, bem limpo e minimalista."</p>
-          <div class="mt-4 pt-3 border-t border-void/10 flex items-center justify-between text-xs">
-            <span class="font-display font-bold text-void">Lucas Teixeira</span>
-            <span class="text-void/60">Faixa Marrom • RJ</span>
-          </div>
-        </article>
-        <article class="w-[320px] sm:w-[360px] bg-white/80 border border-void/10 rounded-xl p-6 shrink-0">
-          <div class="text-terracotta text-xs tracking-widest">★★★★★</div>
-          <p class="text-sm text-void/85 mt-3 leading-relaxed">"A rashguard lisa preta de treino aguenta o rola pesado sem incomodar. Chegou em 3 dias com o desconto no PIX."</p>
-          <div class="mt-4 pt-3 border-t border-void/10 flex items-center justify-between text-xs">
-            <span class="font-display font-bold text-void">Thiago B.</span>
-            <span class="text-void/60">Grappler No-Gi • PR</span>
-          </div>
-        </article>
-        <article class="w-[320px] sm:w-[360px] bg-white/80 border border-void/10 rounded-xl p-6 shrink-0">
-          <div class="text-terracotta text-xs tracking-widest">★★★★★</div>
-          <p class="text-sm text-void/85 mt-3 leading-relaxed">"Visual limpo, só preto e branco do jeito que eu gosto. Dá para sair do treino direto para qualquer lugar."</p>
-          <div class="mt-4 pt-3 border-t border-void/10 flex items-center justify-between text-xs">
-            <span class="font-display font-bold text-void">Bruno A.</span>
-            <span class="text-void/60">Faixa Roxa • MG</span>
-          </div>
-        </article>
-      </div>
-      <!-- Cópia para loop contínuo -->
-      <div class="flex items-stretch gap-5 px-2.5 shrink-0" aria-hidden="true">
-        <article class="w-[320px] sm:w-[360px] bg-white/80 border border-void/10 rounded-xl p-6 shrink-0">
-          <div class="text-terracotta text-xs tracking-widest">★★★★★</div>
-          <p class="text-sm text-void/85 mt-3 leading-relaxed">"Gola firme de verdade, não esgarça depois de lavar. Comprei a camiseta lisa preta e a branca — corte impecável sem precisar de estampa."</p>
-          <div class="mt-4 pt-3 border-t border-void/10 flex items-center justify-between text-xs">
-            <span class="font-display font-bold text-void">Rafael Mendes C.</span>
-            <span class="text-void/60">Faixa Preta • SP</span>
-          </div>
-        </article>
-        <article class="w-[320px] sm:w-[360px] bg-white/80 border border-void/10 rounded-xl p-6 shrink-0">
-          <div class="text-terracotta text-xs tracking-widest">★★★★★</div>
-          <p class="text-sm text-void/85 mt-3 leading-relaxed">"O moletom canguru simples preto virou uniforme pós-treino. Caimento estruturado perfeito, bem limpo e minimalista."</p>
-          <div class="mt-4 pt-3 border-t border-void/10 flex items-center justify-between text-xs">
-            <span class="font-display font-bold text-void">Lucas Teixeira</span>
-            <span class="text-void/60">Faixa Marrom • RJ</span>
-          </div>
-        </article>
-        <article class="w-[320px] sm:w-[360px] bg-white/80 border border-void/10 rounded-xl p-6 shrink-0">
-          <div class="text-terracotta text-xs tracking-widest">★★★★★</div>
-          <p class="text-sm text-void/85 mt-3 leading-relaxed">"A rashguard lisa preta de treino aguenta o rola pesado sem incomodar. Chegou em 3 dias com o desconto no PIX."</p>
-          <div class="mt-4 pt-3 border-t border-void/10 flex items-center justify-between text-xs">
-            <span class="font-display font-bold text-void">Thiago B.</span>
-            <span class="text-void/60">Grappler No-Gi • PR</span>
-          </div>
-        </article>
-        <article class="w-[320px] sm:w-[360px] bg-white/80 border border-void/10 rounded-xl p-6 shrink-0">
-          <div class="text-terracotta text-xs tracking-widest">★★★★★</div>
-          <p class="text-sm text-void/85 mt-3 leading-relaxed">"Visual limpo, só preto e branco do jeito que eu gosto. Dá para sair do treino direto para qualquer lugar."</p>
-          <div class="mt-4 pt-3 border-t border-void/10 flex items-center justify-between text-xs">
-            <span class="font-display font-bold text-void">Bruno A.</span>
-            <span class="text-void/60">Faixa Roxa • MG</span>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9. SEÇÃO DNA / MANIFESTO TAPARIA -->
-  <section id="dna" class="py-16 sm:py-24">
+  <!-- 5. VITRINE PRINCIPAL (SEÇÃO FEMININA + SEÇÃO MASCULINA) -->
+  <main id="vitrine" class="cotton-surface py-12 sm:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-8">
-      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigojp via-[#1B3340] to-void-deep border border-terracotta/35 p-8 sm:p-14">
-        <!-- Marca d'água do Triângulo Taparia -->
-        <svg class="absolute -right-12 -bottom-16 w-72 h-72 text-terracotta/10 pointer-events-none" viewBox="0 0 100 90" fill="none">
-          <path d="M50 8L10 80H58M68 80H90L50 8" stroke="currentColor" stroke-width="5" />
-        </svg>
 
-        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div class="lg:col-span-7">
-            <span class="text-xs font-display font-semibold uppercase tracking-[0.24em] text-terracotta">DNA • Old School Old Rules</span>
-            <h2 class="font-display font-bold text-3xl sm:text-4xl text-cotton mt-3 leading-tight">
-              Construído com a disciplina do tatame e o corte do streetwear contemporâneo.
-            </h2>
-            <p class="text-sm sm:text-base text-cotton/75 mt-5 leading-relaxed">
-              A TAPARIA® nasce para vestir quem respeita o processo: acordar cedo, treinar pesado e carregar a postura da arte suave na rua sem precisar gritar. Cada peça passa por lavanderia amaciada, pré-encolhimento e acabamento de bordado em alta definição.
-            </p>
-          </div>
-
-          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
-            <div class="bg-void/55 border border-cotton/10 rounded-xl p-5">
-              <div class="font-display font-bold text-lg text-terracotta-bright">Acabamento Limpo &amp; Estruturado</div>
-              <p class="text-xs text-cotton/70 mt-1">Assinatura TAPARIA® discreta no peito com costura reforçada e caimento impecável.</p>
-            </div>
-            <div class="bg-void/55 border border-cotton/10 rounded-xl p-5">
-              <div class="font-display font-bold text-lg text-terracotta-bright">Algodão Penteado Premium</div>
-              <p class="text-xs text-cotton/70 mt-1">Malha encorpada de toque macio, pré-encolhida e resistente a dezenas de lavagens.</p>
-            </div>
-            <div class="bg-void/55 border border-cotton/10 rounded-xl p-5">
-              <div class="font-display font-bold text-lg text-terracotta-bright">Modelagem Oversized</div>
-              <p class="text-xs text-cotton/70 mt-1">Ombro levemente deslocado e gola canelada estruturada de 3 cm.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10. ENTRE PARA O CLÃ (NEWSLETTER) + RODAPÉ -->
-  <footer class="border-t border-cotton/10 bg-void-deep/90">
-    <!-- Newsletter -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-14 border-b border-cotton/10">
-      <div class="max-w-xl mx-auto text-center">
-        <span class="text-[11px] font-display font-semibold uppercase tracking-[0.24em] text-terracotta">Acesso Antecipado</span>
-        <h3 class="font-display font-bold text-2xl sm:text-3xl text-cotton mt-2">Entre para o Clã TAPARIA®</h3>
-        <p class="text-sm text-cotton/70 mt-2">Receba avisos de reposição e lançamentos exclusivos antes da abertura geral.</p>
-        <form onsubmit="handleNewsletter(event)" class="mt-6 flex flex-col sm:flex-row gap-3">
-          <input
-            id="newsletter-email"
-            type="email"
-            required
-            placeholder="Seu melhor e-mail"
-            class="flex-1 bg-void border border-cotton/15 rounded-full px-5 py-3 text-sm text-cotton placeholder-cotton/45 focus:outline-none focus:border-terracotta"
-          />
-          <button type="submit" class="bg-terracotta hover:bg-terracotta-bright text-white px-7 py-3 rounded-full font-display font-semibold text-xs uppercase tracking-[0.18em] transition-colors">
-            Inscrever
-          </button>
-        </form>
-      </div>
-    </div>
-
-    <!-- Links & Pagamentos (APENAS PIX 5% OFF E CARTÕES — SEM BOLETO) -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-10 text-xs">
-      <div class="md:col-span-2">
-        <div class="flex items-center gap-3">
-          <span class="font-display font-bold text-xl tracking-[0.26em] text-cotton">TAPARIA®</span>
-          <span class="text-terracotta/80 font-medium tracking-widest">タパリア</span>
-        </div>
-        <p class="text-cotton/65 mt-3 max-w-md leading-relaxed">
-          Jiu-Jitsu Brasileiro • Old School Old Rules. Vestuário streetwear criado para praticantes que valorizam tradição, caimento impecável e estética limpa.
-        </p>
+      <!-- Banner de Filtro Ativo -->
+      <div id="active-filter-banner" class="hidden mb-8 flex items-center justify-between bg-void/5 px-4 py-3 rounded-xl text-xs text-void/85">
+        <span id="active-filter-text" class="font-medium"></span>
+        <button onclick="resetAllFilters()" class="font-display font-bold uppercase tracking-wider text-terracotta hover:underline">Limpar filtro</button>
       </div>
 
-      <div>
-        <h4 class="font-display font-bold uppercase tracking-[0.18em] text-cotton mb-4">Atendimento</h4>
-        <ul class="space-y-2.5 text-cotton/65">
-          <li><a href="#vitrine" class="hover:text-terracotta transition-colors">Catálogo Completo</a></li>
-          <li><a href="#colecoes" class="hover:text-terracotta transition-colors">As 3 Linhas</a></li>
-          <li><a href="#dna" class="hover:text-terracotta transition-colors">Troca Expressa Grátis</a></li>
-          <li><a href="#dna" class="hover:text-terracotta transition-colors">Tabela de Medidas</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="font-display font-bold uppercase tracking-[0.18em] text-cotton mb-4">Pagamento Seguro</h4>
-        <div class="flex flex-wrap gap-2">
-          <span class="px-3 py-1.5 rounded-md bg-terracotta/20 border border-terracotta/50 text-terracotta-bright font-display font-bold">PIX · 5% OFF</span>
-          <span class="px-2.5 py-1.5 rounded-md bg-void border border-cotton/15 text-cotton/85 font-semibold">VISA</span>
-          <span class="px-2.5 py-1.5 rounded-md bg-void border border-cotton/15 text-cotton/85 font-semibold">MASTERCARD</span>
-          <span class="px-2.5 py-1.5 rounded-md bg-void border border-cotton/15 text-cotton/85 font-semibold">ELO</span>
-          <span class="px-2.5 py-1.5 rounded-md bg-void border border-cotton/15 text-cotton/85 font-semibold">AMEX</span>
-        </div>
-        <p class="text-[11px] text-cotton/55 mt-3">Até 5x sem juros no cartão de crédito ou 5% de desconto instantâneo no PIX.</p>
-      </div>
-    </div>
-
-    <div class="border-t border-cotton/10 py-5 px-4 sm:px-8 text-center text-[11px] text-cotton/50">
-      © 2026 TAPARIA® — Jiu-Jitsu Brasileiro • Old School Old Rules. Todos os direitos reservados.
-    </div>
-  </footer>
-
-  <!-- MODAL QUICK VIEW (PREÇOS, ZOOM MACRO TECIDO, TABELA DE MEDIDAS E COMPRA) -->
-  <div id="quickview-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto" onclick="if(event.target === this) closeQuickView()">
-    <div class="relative w-full max-w-4xl bg-void border border-cotton/15 rounded-2xl overflow-hidden shadow-2xl my-auto">
-      <button onclick="closeQuickView()" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-void/80 border border-cotton/15 text-cotton hover:text-terracotta flex items-center justify-center transition-colors" aria-label="Fechar">
-        ✕
-      </button>
-
-      <div class="grid grid-cols-1 md:grid-cols-2">
-        <!-- Coluna Fotográfica com Alternador Estúdio / Macro Tecido -->
-        <div class="relative bg-[#E8E4DC] overflow-hidden min-h-[340px] sm:min-h-[460px] flex items-center justify-center">
-          <div id="qv-media-stage" class="w-full h-full min-h-[340px] sm:min-h-[460px] transition-all duration-500 flex items-center justify-center">
-            <img id="qv-img" src="" alt="" class="w-full h-full object-cover" />
-          </div>
-          <div class="absolute bottom-4 left-4 right-4 z-10 flex items-center justify-center gap-2">
-            <button id="qv-btn-studio" onclick="setMacroMode(false)" class="px-3.5 py-1.5 rounded-full text-[11px] font-display font-semibold uppercase tracking-wider bg-terracotta text-white transition-all">
-              Foto Estúdio
-            </button>
-            <button id="qv-btn-macro" onclick="setMacroMode(true)" class="px-3.5 py-1.5 rounded-full text-[11px] font-display font-semibold uppercase tracking-wider bg-void/85 text-cotton border border-cotton/20 hover:border-terracotta transition-all">
-              Macro Tecido +
-            </button>
-          </div>
-        </div>
-
-        <!-- Coluna de Informações & Preços -->
-        <div class="p-6 sm:p-8 flex flex-col justify-between max-h-[85vh] overflow-y-auto">
+      <!-- SEÇÃO FEMININA -->
+      <section id="secao-feminina" class="scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-5 border-b border-void/15">
           <div>
-            <div class="flex items-center gap-2 text-[11px] font-display uppercase tracking-[0.18em] text-terracotta-bright">
-              <span id="qv-line"></span>
-              <span>•</span>
-              <span id="qv-color"></span>
+            <span class="text-[11px] font-display font-bold uppercase tracking-[0.22em] text-terracotta">TAPARIA® • Linha Oficial</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-void mt-0.5">Seção Feminina</h2>
+          </div>
+          <p class="text-xs text-void/65">Selecione a cor oficial no card ou clique na peça para ver Frente, Costas, Macro e Tamanhos</p>
+        </div>
+
+        <div id="grid-feminina" class="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+
+      <!-- SEÇÃO MASCULINA -->
+      <section id="secao-masculina" class="mt-16 pt-12 border-t border-void/15 scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-5 border-b border-void/15">
+          <div>
+            <span class="text-[11px] font-display font-bold uppercase tracking-[0.22em] text-terracotta">TAPARIA® • Linha Oficial</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-void mt-0.5">Seção Masculina</h2>
+          </div>
+          <p class="text-xs text-void/65">Em atualização — envie as fotos e especificações da linha masculina para adicionar aqui</p>
+        </div>
+
+        <div id="grid-masculina" class="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 6. ABA DEDICADA DE VISUALIZAÇÃO AMPLA DA PEÇA -->
+  <section id="product-detail-tab" class="hidden cotton-surface min-h-[82vh] py-8 sm:py-12 border-b border-void/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <!-- Barra Superior de Navegação -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 border-b border-void/15">
+        <button
+          onclick="closeProductTab()"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-void text-cotton hover:bg-terracotta text-xs font-display font-semibold uppercase tracking-[0.14em] transition-colors"
+        >
+          ← Voltar para a Vitrine
+        </button>
+
+        <div class="flex items-center gap-2 text-xs font-display uppercase tracking-widest text-void/65">
+          <span id="pt-breadcrumb-section"></span>
+          <span>/</span>
+          <span id="pt-breadcrumb-name" class="text-void font-bold"></span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="navigateProductTab(-1)" class="px-3.5 py-2 rounded-full border border-void/20 hover:border-terracotta text-void text-xs font-display font-semibold uppercase tracking-wider transition-colors">
+            ← Anterior
+          </button>
+          <button onclick="navigateProductTab(1)" class="px-3.5 py-2 rounded-full border border-void/20 hover:border-terracotta text-void text-xs font-display font-semibold uppercase tracking-wider transition-colors">
+            Próxima →
+          </button>
+        </div>
+      </div>
+
+      <!-- Grade Principal da Aba -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <!-- Coluna Fotográfica Ampla em Tela Cheia no Campo -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="relative bg-[#EAE3D7] rounded-2xl border border-void/10 overflow-hidden shadow-lg aspect-[4/5] w-full">
+            <span id="pt-color-pill" class="absolute top-4 left-4 z-20 px-3.5 py-1.5 rounded-full bg-void/85 text-cotton text-[11px] font-display font-bold uppercase tracking-[0.16em]"></span>
+
+            <div class="absolute top-4 right-4 z-20 flex items-center gap-2">
+              <button
+                id="pt-zoom-btn"
+                onclick="toggleStageZoom()"
+                class="px-3.5 py-1.5 rounded-full bg-void/85 hover:bg-terracotta text-cotton text-[11px] font-display font-semibold uppercase tracking-wider transition-colors"
+              >
+                Zoom +
+              </button>
             </div>
-            <h3 id="qv-title" class="font-display font-bold text-xl sm:text-2xl text-cotton mt-1.5 leading-snug"></h3>
-            <p id="qv-desc" class="text-xs sm:text-sm text-cotton/75 mt-3 leading-relaxed"></p>
 
-            <!-- Bloco de Preços (visível apenas dentro do modal) -->
-            <div class="mt-5 p-4 rounded-xl bg-void-deep/90 border border-cotton/10">
-              <div class="flex items-baseline gap-2.5">
-                <span id="qv-pix-price" class="font-display font-bold text-2xl text-terracotta-bright"></span>
-                <span class="text-[11px] font-display font-semibold uppercase tracking-wider text-terracotta">no PIX (5% OFF)</span>
-              </div>
-              <div class="text-xs text-cotton/70 mt-1">
-                ou <span id="qv-full-price" class="text-cotton font-medium"></span> em até <strong class="text-cotton">5x de <span id="qv-installment"></span> sem juros</strong>
-              </div>
-            </div>
-
-            <!-- Seletor de Tamanhos -->
-            <div class="mt-5">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-display font-semibold uppercase tracking-widest text-cotton/85">Tamanho Oversized</span>
-                <button onclick="toggleSizeGuide()" class="text-[11px] text-terracotta-bright hover:underline">Tabela de medidas</button>
-              </div>
-              <div id="qv-sizes" class="grid grid-cols-5 gap-2"></div>
-
-              <!-- Tabela de Medidas Expansível -->
-              <div id="qv-size-guide" class="hidden mt-3 p-3 rounded-lg bg-void-deep border border-cotton/10 text-[11px] text-cotton/80">
-                <div class="grid grid-cols-3 font-display font-bold text-terracotta-bright pb-1.5 border-b border-cotton/10">
-                  <span>Tamanho</span><span>Largura</span><span>Comprimento</span>
-                </div>
-                <div class="grid grid-cols-3 py-1 border-b border-cotton/5"><span>PP</span><span>53 cm</span><span>71 cm</span></div>
-                <div class="grid grid-cols-3 py-1 border-b border-cotton/5"><span>P</span><span>56 cm</span><span>73 cm</span></div>
-                <div class="grid grid-cols-3 py-1 border-b border-cotton/5"><span>M</span><span>59 cm</span><span>75 cm</span></div>
-                <div class="grid grid-cols-3 py-1 border-b border-cotton/5"><span>G</span><span>62 cm</span><span>78 cm</span></div>
-                <div class="grid grid-cols-3 pt-1"><span>GG</span><span>65 cm</span><span>80 cm</span></div>
-              </div>
+            <div id="pt-stage" onclick="toggleStageZoom()" class="w-full h-full transition-transform duration-300 cursor-zoom-in">
+              <img id="pt-main-photo" src="" alt="" loading="eager" decoding="sync" referrerpolicy="no-referrer" class="w-full h-full object-cover object-top" style="image-rendering: high-quality;" />
             </div>
           </div>
 
-          <div class="mt-6 pt-4 border-t border-cotton/10 flex items-center gap-3">
-            <button onclick="addFromQuickView()" class="flex-1 bg-terracotta hover:bg-terracotta-bright text-white py-3.5 rounded-full font-display font-semibold text-xs uppercase tracking-[0.18em] transition-all shadow-lg shadow-terracotta/25">
+          <!-- Miniaturas dos 3 Ângulos (Frente, Costas, Macro) -->
+          <div id="pt-thumbs" class="grid grid-cols-3 gap-3 max-w-md mx-auto"></div>
+        </div>
+
+        <!-- Coluna de Especificações, Cardápio de Cores e Tamanhos -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-void/10 p-6 sm:p-8 shadow-sm space-y-6">
+          <div>
+            <div class="flex items-center gap-2 text-[11px] font-display font-bold uppercase tracking-[0.2em] text-terracotta">
+              <span id="pt-section-tag"></span>
+              <span>•</span>
+              <span id="pt-cut-tag"></span>
+            </div>
+            <h1 id="pt-title" class="font-display font-bold text-2xl sm:text-3xl text-void mt-1.5 leading-tight"></h1>
+            <p id="pt-desc" class="text-sm text-void/75 mt-3 leading-relaxed"></p>
+          </div>
+
+          <!-- Cardápio Completo de Cores -->
+          <div class="pt-5 border-t border-void/10 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-display font-bold uppercase tracking-[0.16em] text-void">Cores Oficiais</span>
+              <span id="pt-selected-color-label" class="text-xs font-display font-bold text-terracotta uppercase tracking-wider"></span>
+            </div>
+
+            <div id="pt-all-colors" class="grid grid-cols-3 gap-2"></div>
+          </div>
+
+          <!-- Seletor de Tamanho -->
+          <div class="pt-5 border-t border-void/10">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-xs font-display font-bold uppercase tracking-[0.16em] text-void">Selecione o Tamanho</span>
+              <button onclick="toggleTabSizeGuide()" class="text-xs font-semibold text-terracotta hover:underline">Tabela de medidas</button>
+            </div>
+            <div id="pt-sizes" class="grid grid-cols-5 gap-2"></div>
+
+            <div id="pt-size-guide" class="hidden mt-3 p-3.5 rounded-xl bg-[#F4EFE6] border border-void/10 text-xs text-void/85">
+              <div id="pt-size-guide-content"></div>
+            </div>
+          </div>
+
+          <!-- Botões de Ação -->
+          <div class="pt-4 flex items-center gap-3">
+            <button onclick="addFromProductTab()" class="flex-1 bg-terracotta hover:bg-terracotta-bright text-white py-4 rounded-full font-display font-bold text-xs uppercase tracking-[0.18em] transition-all shadow-lg shadow-terracotta/25">
               Adicionar à Sacola
             </button>
-            <button id="qv-fav-btn" onclick="toggleFavoriteFromQV()" class="w-12 h-12 rounded-full border border-cotton/20 hover:border-terracotta text-cotton flex items-center justify-center transition-colors" aria-label="Favoritar">
+            <button id="pt-fav-btn" onclick="toggleFavoriteFromTab()" class="w-13 h-13 px-4 py-3.5 rounded-full border border-void/20 hover:border-terracotta text-void text-lg flex items-center justify-center transition-colors" aria-label="Favoritar">
               ♡
             </button>
           </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- GAVETA LATERAL DA SACOLA (FRETE GRÁTIS R$ 299 + PIX 5% OFF) -->
+  <!-- 7. MANIFESTO DNA TAPARIA -->
+  <section id="dna" class="py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigojp via-[#1B3340] to-void-deep border border-terracotta/35 p-8 sm:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <span class="text-xs font-display font-semibold uppercase tracking-[0.24em] text-terracotta">DNA • Old School Old Rules</span>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-cotton mt-2 leading-tight">
+              Construído com a disciplina do tatame e o corte do streetwear contemporâneo.
+            </h2>
+            <p class="text-sm text-cotton/75 mt-4 leading-relaxed">
+              A TAPARIA® nasce para vestir quem respeita o processo: acordar cedo, treinar pesado e carregar a postura da arte suave na rua. Triângulo minimalista no peito esquerdo e assinatura completa TAPARIA® nas costas.
+            </p>
+          </div>
+          <div class="lg:col-span-5 grid grid-cols-1 gap-3.5">
+            <div class="bg-void/55 border border-cotton/10 rounded-xl p-4">
+              <div class="font-display font-bold text-base text-terracotta-bright">Identidade Fiel TAPARIA®</div>
+              <p class="text-xs text-cotton/70 mt-1">Triângulo minimalista na frente e logo completo TAPARIA® nas costas.</p>
+            </div>
+            <div class="bg-void/55 border border-cotton/10 rounded-xl p-4">
+              <div class="font-display font-bold text-base text-terracotta-bright">Algodão Penteado &amp; Compressão</div>
+              <p class="text-xs text-cotton/70 mt-1">Tecidos selecionados de alta durabilidade para o dia a dia e para o treino.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. RODAPÉ -->
+  <footer class="border-t border-cotton/10 bg-void-deep/90 py-10 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cotton/60">
+      <div class="flex items-center gap-3">
+        <span class="font-display font-bold text-lg tracking-[0.26em] text-cotton">TAPARIA®</span>
+        <span>Jiu-Jitsu Brasileiro • Old School Old Rules</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="px-2.5 py-1 rounded bg-terracotta/20 border border-terracotta/40 text-terracotta-bright font-display font-bold">PIX</span>
+        <span class="px-2.5 py-1 rounded bg-void border border-cotton/15 text-cotton/80 font-semibold">VISA</span>
+        <span class="px-2.5 py-1 rounded bg-void border border-cotton/15 text-cotton/80 font-semibold">MASTERCARD</span>
+        <span class="px-2.5 py-1 rounded bg-void border border-cotton/15 text-cotton/80 font-semibold">ELO</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 9. SACOLA LATERAL (SEM VALORES MONETÁRIOS) -->
   <div id="cart-drawer-backdrop" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex justify-end" onclick="if(event.target === this) closeCartDrawer()">
     <aside class="w-full max-w-md bg-void border-l border-cotton/15 h-full flex flex-col shadow-2xl">
-      <!-- Topo da Sacola -->
       <div class="p-5 border-b border-cotton/10 flex items-center justify-between">
         <div>
           <h3 class="font-display font-bold text-base uppercase tracking-[0.18em] text-cotton">Sua Sacola (<span id="drawer-count">0</span>)</h3>
-          <p class="text-[11px] text-cotton/60 mt-0.5">Envio nacional expresso • 1ª troca grátis</p>
+          <p class="text-[11px] text-cotton/60 mt-0.5">Seleção de peças • 1ª troca grátis</p>
         </div>
         <button onclick="closeCartDrawer()" class="w-8 h-8 rounded-full border border-cotton/15 text-cotton/80 hover:text-terracotta flex items-center justify-center">✕</button>
       </div>
 
-      <!-- Barra Dinâmica de Frete Grátis -->
-      <div class="px-5 py-3.5 bg-void-deep border-b border-cotton/10">
-        <p id="free-shipping-text" class="text-xs text-cotton/85"></p>
-        <div class="w-full h-1.5 bg-cotton/10 rounded-full mt-2 overflow-hidden">
-          <div id="free-shipping-bar" class="h-full bg-terracotta transition-all duration-500" style="width: 0%;"></div>
-        </div>
-      </div>
-
-      <!-- Lista de Itens -->
       <div id="cart-items-list" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
 
-      <!-- Resumo e Checkout -->
       <div class="p-5 border-t border-cotton/10 bg-void-deep space-y-3">
         <div class="flex items-center justify-between text-xs text-cotton/75">
-          <span>Subtotal (Cartão até 5x s/ juros)</span>
-          <span id="cart-subtotal" class="font-semibold text-cotton">R$ 0,00</span>
-        </div>
-        <div class="flex items-center justify-between text-sm">
-          <span class="font-display font-semibold text-terracotta-bright">Total no PIX (5% OFF)</span>
-          <span id="cart-pix-total" class="font-display font-bold text-lg text-terracotta-bright">R$ 0,00</span>
+          <span>Total de peças selecionadas</span>
+          <span id="cart-total-qty" class="font-display font-bold text-sm text-cotton">0 peças</span>
         </div>
         <button onclick="handleCheckout()" class="w-full bg-terracotta hover:bg-terracotta-bright text-white py-3.5 rounded-full font-display font-semibold text-xs uppercase tracking-[0.18em] transition-all">
-          Finalizar Pedido
+          Solicitar Seleção
         </button>
       </div>
     </aside>
   </div>
 
-  <!-- TOAST DE FEEDBACK -->
+  <!-- TOAST -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-void border border-terracotta/60 text-cotton px-5 py-3 rounded-xl shadow-2xl text-xs font-display tracking-wide flex items-center gap-2.5">
     <span class="w-2 h-2 rounded-full bg-terracotta"></span>
     <span id="toast-message"></span>
   </div>
 
-  <!-- MODAL PRANCHA OFICIAL DE 9 CORES -->
-  <div id="color-chart-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto" onclick="if(event.target === this) closeColorChartModal()">
-    <div class="relative w-full max-w-4xl bg-cotton rounded-2xl overflow-hidden shadow-2xl my-auto">
-      <button onclick="closeColorChartModal()" class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-void/85 text-cotton hover:bg-terracotta flex items-center justify-center transition-colors" aria-label="Fechar prancha">
-        ✕
-      </button>
-      <img
-        src="https://i.postimg.cc/RVnXtVM2/Whats-App-Image-2026-12-13-at-18-42-24-(1).jpg"
-        alt="TAPARIA® — Coleção Completa Paleta de 9 Cores"
-        class="w-full h-auto max-h-[88vh] object-contain mx-auto"
-      />
-    </div>
-  </div>
-
   <script>
     /* =========================================================================
-       1. CATÁLOGO TAPARIA® — FOTOS REAIS OFICIAIS (8 MODELOS + PRANCHA 9 CORES)
+       1. PALETA OFICIAL DA LOJA (9 CORES) & CONSTANTES
        ========================================================================= */
-    const OFFICIAL_CATALOG_SHEET_URL = 'https://i.postimg.cc/PxxM5d3Y/Whats-App-Image-2026-12-13-at-18-45-28-(1).jpg';
-    const OFFICIAL_FLATLAY_SHEET_URL = 'https://i.postimg.cc/RVnXtVM2/Whats-App-Image-2026-12-13-at-18-42-24-(1).jpg';
-
-    const OFFICIAL_CARD_SLICES = {};
-    const OFFICIAL_FLATLAY_SLICES = {};
-    let OFFICIAL_SHEET_LOADED = false;
-    let OFFICIAL_FLATLAY_LOADED = false;
-
-    // Coordenadas exatas (em %) dos 8 modelos reais na imagem oficial (4 colunas x 2 linhas)
-    const MODEL_SHEET_BOXES = [
-      { x: 0.0625, y: 0.038, w: 0.210, h: 0.345 }, // 0: Heavyweight Terracota
-      { x: 0.2840, y: 0.038, w: 0.210, h: 0.345 }, // 1: Moletom Índigo Japonês
-      { x: 0.5055, y: 0.038, w: 0.210, h: 0.345 }, // 2: Rashguard Preto
-      { x: 0.7270, y: 0.038, w: 0.210, h: 0.345 }, // 3: Baby Look Branco
-      { x: 0.0625, y: 0.517, w: 0.210, h: 0.345 }, // 4: Moletom Verde Militar
-      { x: 0.2840, y: 0.517, w: 0.210, h: 0.345 }, // 5: Rashguard Roxo
-      { x: 0.5055, y: 0.517, w: 0.210, h: 0.345 }, // 6: Heavyweight Azul Royal
-      { x: 0.7270, y: 0.517, w: 0.210, h: 0.345 }  // 7: Moletom Marrom
+    const ALL_COLORS = [
+      { key: 'branco',        label: 'Branco',        hex: '#F5F4F0' },
+      { key: 'azul-royal',    label: 'Azul Royal',    hex: '#204FA1' },
+      { key: 'roxo',          label: 'Roxo',          hex: '#522B72' },
+      { key: 'marrom',        label: 'Marrom',        hex: '#5B3E2B' },
+      { key: 'preto',         label: 'Preto',         hex: '#1C1D20' },
+      { key: 'bege',          label: 'Bege',          hex: '#E5DBC8' },
+      { key: 'indigo',        label: 'Índigo',        hex: '#25445E' },
+      { key: 'terracota',     label: 'Terracota',     hex: '#A95239' },
+      { key: 'verde-militar', label: 'Verde Militar', hex: '#565E43' }
     ];
 
-    // Faixas verticais (em %) da prancha oficial de 9 cores (Camiseta, Moletom, Rashguard)
-    const FLATLAY_ROW_BOUNDS = {
-      heavyweight: { y: 0.252, h: 0.155 },
-      babylook: { y: 0.252, h: 0.155 },
-      hoodie: { y: 0.490, h: 0.186 },
-      rashguard: { y: 0.742, h: 0.188 }
-    };
+    const SIZES = ['PP', 'P', 'M', 'G', 'GG'];
 
-    // Paleta oficial de 9 cores clicáveis da coleção (4 cores principais em destaque + demais cores)
-    const COLLECTION_SWATCHES = [
-      { col: 0, label: 'Branco', hex: '#F5F4F0', primary: true },
-      { col: 1, label: 'Azul Royal', hex: '#204FA1', primary: true },
-      { col: 2, label: 'Roxo', hex: '#522B72', primary: true },
-      { col: 4, label: 'Preto', hex: '#1C1D20', primary: true },
-      { col: 3, label: 'Marrom', hex: '#5B3E2B', primary: false },
-      { col: 5, label: 'Bege', hex: '#E5DBC8', primary: false },
-      { col: 6, label: 'Índigo Japonês', hex: '#25445E', primary: false },
-      { col: 7, label: 'Terracota', hex: '#A95239', primary: false },
-      { col: 8, label: 'Verde Militar', hex: '#565E43', primary: false }
-    ];
+    function getColorByKey(key) {
+      return ALL_COLORS.find((c) => c.key === key) || ALL_COLORS[0];
+    }
 
+    /* =========================================================================
+       2. CATÁLOGO OFICIAL TAPARIA® — 81 FOTOS REAIS DA SEÇÃO FEMININA
+       ========================================================================= */
     const PRODUCTS = [
-      // === 1ª FILEIRA EM DESTAQUE: BRANCO, AZUL ROYAL, ROXO E PRETO ===
+      // 1. BABY LOOK FEMININA (27 fotos reais nas 9 cores)
       {
-        id: 104,
-        sheetIndex: 3,
-        defaultColor: 'Branco',
-        name: 'Camiseta Baby Look Taparia — Branco',
+        id: 'fem-babylook-taparia',
+        section: 'feminina',
+        cutLabel: 'Baby Look • Algodão Penteado',
         baseTitle: 'Camiseta Baby Look Taparia',
-        garmentStyle: 'babylook',
-        modelGender: 'female',
-        category: 'camisetas',
-        line: 'Camisetas',
-        color: 'Branco',
-        swatchHex: '#F5F4F0',
-        price: 139.90,
-        ratingCount: 2,
-        showSwatches: true,
-        badge: 'DESTAQUE',
-        description: 'Camiseta Baby Look feminina em algodão penteado na cor Branco com caimento ajustado, triângulo minimalista no peito e estampa completa TAPARIA® nas costas.',
-        photoUrl: OFFICIAL_CATALOG_SHEET_URL
-      },
-      {
-        id: 107,
-        sheetIndex: 6,
-        defaultColor: 'Azul Royal',
-        name: 'Camiseta Heavyweight Taparia — Azul Royal',
-        baseTitle: 'Camiseta Heavyweight Taparia',
-        garmentStyle: 'heavyweight',
-        modelGender: 'male',
-        category: 'camisetas',
-        line: 'Camisetas',
-        color: 'Azul Royal',
-        swatchHex: '#204FA1',
-        price: 139.90,
-        ratingCount: 9,
-        showSwatches: true,
-        badge: 'DESTAQUE',
-        description: 'Camiseta Heavyweight em Azul Royal com gola estruturada, triângulo minimalista no peito esquerdo e logo completo TAPARIA® nas costas.',
-        photoUrl: OFFICIAL_CATALOG_SHEET_URL
-      },
-      {
-        id: 106,
-        sheetIndex: 5,
-        defaultColor: 'Roxo',
-        name: 'Rashguard Treino Performance — Roxo',
-        baseTitle: 'Rashguard Treino Performance',
-        garmentStyle: 'rashguard',
-        modelGender: 'female',
-        category: 'treino',
-        line: 'Roupa de Treino',
-        color: 'Roxo',
-        swatchHex: '#522B72',
-        price: 179.90,
-        ratingCount: 5,
-        showSwatches: true,
-        badge: 'DESTAQUE',
-        description: 'Rashguard feminina de compressão manga longa na cor Roxo com costuras anatômicas, elasticidade em 4 direções e estampa completa TAPARIA® nas costas.',
-        photoUrl: OFFICIAL_CATALOG_SHEET_URL
-      },
-      {
-        id: 103,
-        sheetIndex: 2,
-        defaultColor: 'Preto',
-        name: 'Rashguard Treino Performance — Preto',
-        baseTitle: 'Rashguard Treino Performance',
-        garmentStyle: 'rashguard',
-        modelGender: 'male',
-        category: 'treino',
-        line: 'Roupa de Treino',
-        color: 'Preto',
-        swatchHex: '#1C1D20',
-        price: 179.90,
-        ratingCount: 7,
-        showSwatches: true,
-        badge: 'DESTAQUE',
-        description: 'Rashguard manga longa de compressão na cor Preto com costuras flatlock anatômicas anti-atrito, triângulo no peito esquerdo e logo completo TAPARIA® nas costas.',
-        photoUrl: OFFICIAL_CATALOG_SHEET_URL
+        baseColorKey: 'branco',
+        description: 'Camiseta Baby Look feminina em algodão penteado macio com modelagem acinturada, triângulo minimalista no peito esquerdo e assinatura completa TAPARIA® nas costas.',
+        views: [
+          { label: 'Frente', url: 'https://i.postimg.cc/TKppxCVN/BABY-LOOK-BRANCA-FRENTE.jpg' },
+          { label: 'Costas', url: 'https://i.postimg.cc/Mnvvwd7F/BABY-LOOK-BRANCA-COSTAS.jpg' },
+          { label: 'Macro',  url: 'https://i.postimg.cc/mPtt48Ym/BABY-LOOK-BRANCA-MACRO-TECIDO.jpg' }
+        ],
+        colorViews: {
+          'branco': [
+            { label: 'Frente', url: 'https://i.postimg.cc/TKppxCVN/BABY-LOOK-BRANCA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/Mnvvwd7F/BABY-LOOK-BRANCA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/mPtt48Ym/BABY-LOOK-BRANCA-MACRO-TECIDO.jpg' }
+          ],
+          'azul-royal': [
+            { label: 'Frente', url: 'https://i.postimg.cc/TKppxCV0/BABY-LOOK-AZUL-ROYAL-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/Mnvvwd7t/BABY-LOOK-AZUL-ROYAL-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/bZssP3xT/BABY-LOOK-AZUL-ROYAL-MACRO-TECIDO.jpg' }
+          ],
+          'roxo': [
+            { label: 'Frente', url: 'https://i.postimg.cc/BjXX3MTC/BABY-LOOK-FRENTE-ROXA.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/BjXX3MTB/BABY-LOOK-ROXA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/CRzz0mGH/BABY-LOOK-ROXA-MACRO-TECIDO.jpg' }
+          ],
+          'marrom': [
+            { label: 'Frente', url: 'https://i.postimg.cc/G4HHRqFY/BABY-LOOK-MARROM-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/DS88hBrG/BABY-LOOK-MARROM-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/Vd7d23CR/BABY-LOOK-MARROM-MACRO-TECIDO.jpg' }
+          ],
+          'preto': [
+            { label: 'Frente', url: 'https://i.postimg.cc/XrppWQfw/BABY-LOOK-PRETA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/sMvvzwYY/BABY-LOOK-PRETA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/87jjGtRL/BABY-LOOK-PRETA-MACRO-TECIDO.jpg' }
+          ],
+          'bege': [
+            { label: 'Frente', url: 'https://i.postimg.cc/Wh9hxQkG/BABY-LOOK-BEGE-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/6yHyFDvZ/BABY-LOOK-BEGE-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/gnMn1fZZ/BABY-LOOK-BEGE-MACRO-TECIDO.jpg' }
+          ],
+          'indigo': [
+            { label: 'Frente', url: 'https://i.postimg.cc/56P6DZCQ/BABY-LOOK-INDIGO-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/QH6HvRTW/BABY-LOOK-INDIGO-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/ZCfCX1dB/BABY-LOOK-INDIGO-MACRO-PROCESSO.jpg' }
+          ],
+          'terracota': [
+            { label: 'Frente', url: 'https://i.postimg.cc/crDrPVnK/BABY-LOOK-TERRACOTA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/RNPN2jH0/BABY-LOOK-TERRACOTA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/KR9RCdMz/BABY-LOOK-TERRACOTA-MACRO-TECIDO.jpg' }
+          ],
+          'verde-militar': [
+            { label: 'Frente', url: 'https://i.postimg.cc/tYrY8LxR/BABY-LOOK-VERDE-MILITAR-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/bs6s4Ktw/BABY-LOOK-VERDE-MILITAR-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/F7P7w2L9/BABY-LOOK-VERDE-MILITAR-MACRO-TECIDO.jpg' }
+          ]
+        }
       },
 
-      // === 2ª FILEIRA: DEMAIS CORES DA COLEÇÃO ===
+      // 2. RASHGUARD PERFORMANCE FEMININA (27 fotos reais nas 9 cores)
       {
-        id: 101,
-        sheetIndex: 0,
-        defaultColor: 'Terracota',
-        name: 'Camiseta Heavyweight Taparia — Terracota',
-        baseTitle: 'Camiseta Heavyweight Taparia',
-        garmentStyle: 'heavyweight',
-        modelGender: 'male',
-        category: 'camisetas',
-        line: 'Camisetas',
-        color: 'Terracota',
-        swatchHex: '#A95239',
-        price: 139.90,
-        ratingCount: 8,
-        showSwatches: true,
-        badge: 'NOVO',
-        description: 'Camiseta Heavyweight em algodão encorpado na cor Terracota com triângulo minimalista no peito esquerdo e estampa principal TAPARIA® nas costas.',
-        photoUrl: OFFICIAL_CATALOG_SHEET_URL
-      },
-      {
-        id: 102,
-        sheetIndex: 1,
-        defaultColor: 'Índigo Japonês',
-        name: 'Moletom Canguru Taparia — Índigo Japonês',
-        baseTitle: 'Moletom Canguru Taparia',
-        garmentStyle: 'hoodie',
-        modelGender: 'female',
-        category: 'moletom',
-        line: 'Moletons',
-        color: 'Índigo Japonês',
-        swatchHex: '#25445E',
-        price: 289.90,
-        ratingCount: 8,
-        showSwatches: true,
-        badge: 'NOVO',
-        description: 'Moletom canguru estruturado em Índigo Japonês com capuz duplo, cordão tonal, bolso frontal, triângulo minimalista no peito e logo completo TAPARIA® nas costas.',
-        photoUrl: OFFICIAL_CATALOG_SHEET_URL
-      },
-      {
-        id: 105,
-        sheetIndex: 4,
-        defaultColor: 'Verde Militar',
-        name: 'Moletom Canguru Taparia — Verde Militar',
-        baseTitle: 'Moletom Canguru Taparia',
-        garmentStyle: 'hoodie',
-        modelGender: 'male',
-        category: 'moletom',
-        line: 'Moletons',
-        color: 'Verde Militar',
-        swatchHex: '#565E43',
-        price: 289.90,
-        ratingCount: 5,
-        showSwatches: true,
-        badge: 'NOVO',
-        description: 'Moletom canguru em Verde Militar com interior flanelado macio, capuz duplo, triângulo minimalista no peito esquerdo e logo completo TAPARIA® nas costas.',
-        photoUrl: OFFICIAL_CATALOG_SHEET_URL
-      },
-      {
-        id: 108,
-        sheetIndex: 7,
-        defaultColor: 'Marrom',
-        name: 'Moletom Canguru Taparia — Marrom',
-        baseTitle: 'Moletom Canguru Taparia',
-        garmentStyle: 'hoodie',
-        modelGender: 'male',
-        category: 'moletom',
-        line: 'Moletons',
-        color: 'Marrom',
-        swatchHex: '#5B3E2B',
-        price: 289.90,
-        ratingCount: 3,
-        showSwatches: true,
-        badge: 'NOVO',
-        description: 'Moletom canguru na cor Marrom terra com capuz duplo estruturado, triângulo minimalista no peito e assinatura completa TAPARIA® nas costas.',
-        photoUrl: OFFICIAL_CATALOG_SHEET_URL
+        id: 'fem-rashguard-taparia',
+        section: 'feminina',
+        cutLabel: 'Rashguard • Compressão No-Gi',
+        baseTitle: 'Rashguard Performance Feminina Taparia',
+        baseColorKey: 'roxo',
+        description: 'Rashguard feminina manga longa de alta compressão com costuras anatômicas anti-atrito, elasticidade em 4 direções, triângulo no peito e estampa completa TAPARIA® nas costas.',
+        views: [
+          { label: 'Frente', url: 'https://i.postimg.cc/7fzWRycV/RASGUARD-ROXO-FRENTE.jpg' },
+          { label: 'Costas', url: 'https://i.postimg.cc/WhZHyPK7/RASGUARD-ROXO-COSTAS.jpg' },
+          { label: 'Macro',  url: 'https://i.postimg.cc/ppj6St7Y/RASGUARD-ROXO-MACRO-TECIDO.jpg' }
+        ],
+        colorViews: {
+          'branco': [
+            { label: 'Frente', url: 'https://i.postimg.cc/VdtVhcTp/RASGUARD-BRANCA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/BXFVzGyz/RASGUARD-BRANCA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/qzK5FdYD/RASGUARD-BRANCA-MACRO-TECIDO.jpg' }
+          ],
+          'azul-royal': [
+            { label: 'Frente', url: 'https://i.postimg.cc/QH7yzrP4/RASGUARD-AZUL-ROYAL-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/Xp5zP0hs/RASGUARD-AZUL-ROYAL-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/fJdrPhFC/RASGUARD-AZUL-ROYAL-MACRO-TECIDO.jpg' }
+          ],
+          'roxo': [
+            { label: 'Frente', url: 'https://i.postimg.cc/7fzWRycV/RASGUARD-ROXO-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/WhZHyPK7/RASGUARD-ROXO-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/ppj6St7Y/RASGUARD-ROXO-MACRO-TECIDO.jpg' }
+          ],
+          'marrom': [
+            { label: 'Frente', url: 'https://i.postimg.cc/Xp5zP0hf/RASGUARD-MARROM-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/vcnNKdj5/RASGUARD-MARROM-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/vcnNKdjW/RASGUARD-MARROM-MACRO-TECIDO.jpg' }
+          ],
+          'preto': [
+            { label: 'Frente', url: 'https://i.postimg.cc/fJdrPhFm/RASGUARD-PRETA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/7fzWRycT/RASGUARD-PRETA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/zVhcQ1MH/RASGUARD-PRETA-MACRO-TECIDO.jpg' }
+          ],
+          'bege': [
+            { label: 'Frente', url: 'https://i.postimg.cc/Z02QjqfN/RASGUARD-BEGE-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/YjZP8SX0/RASGUARD-BEGE-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/w3ZrFBW3/RASGUARD-BEGE-MACRO-TECIDO.jpg' }
+          ],
+          'indigo': [
+            { label: 'Frente', url: 'https://i.postimg.cc/kDzHw5j4/RASGUARD-JAPONES-INDIGO-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/bdW5Lv6s/RASGUARD-JAPONES-INDIGO-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/hh6YMGCc/RASGUARD-JAPONES-INDIGO-MACRO-TECIDO.jpg' }
+          ],
+          'terracota': [
+            { label: 'Frente', url: 'https://i.postimg.cc/cr3bzNjg/RASHGUARD-TERRACOTA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/56zRrMGH/RASGUARD-TERRACOTA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/NLSnb0N7/RASGUARD-TERRACOTA-MACRO-TECIDO.jpg' }
+          ],
+          'verde-militar': [
+            { label: 'Frente', url: 'https://i.postimg.cc/LhwWvsyj/RASGUARD-VERDE-MILITAR-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/vDkKXmPf/RASGUARD-VERDE-MILITAR-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/CdX2JKvj/RASGUARD-VER-MILITAR-MACRO-TECIDO.jpg' }
+          ]
+        }
       },
 
-      // === EXPANSÃO ("VER MAIS PEÇAS"): PEÇAS COMPLEMENTARES DA PRANCHA OFICIAL DE 9 CORES ===
+      // 3. MOLETOM CANGURU FEMININO (27 fotos reais nas 9 cores)
       {
-        id: 109,
-        defaultColor: 'Preto',
-        name: 'Camiseta Heavyweight Taparia — Preto',
-        baseTitle: 'Camiseta Heavyweight Taparia',
-        garmentStyle: 'heavyweight',
-        modelGender: 'male',
-        category: 'camisetas',
-        line: 'Camisetas',
-        color: 'Preto',
-        swatchHex: '#1C1D20',
-        price: 139.90,
-        ratingCount: 11,
-        showSwatches: true,
-        badge: 'PALETA OFICIAL',
-        description: 'Camiseta Heavyweight preta em algodão penteado encorpado com triângulo minimalista no peito esquerdo e logo completo TAPARIA® nas costas.',
-        photoUrl: OFFICIAL_FLATLAY_SHEET_URL
-      },
-      {
-        id: 110,
-        defaultColor: 'Branco',
-        name: 'Moletom Canguru Taparia — Branco',
-        baseTitle: 'Moletom Canguru Taparia',
-        garmentStyle: 'hoodie',
-        modelGender: 'male',
-        category: 'moletom',
-        line: 'Moletons',
-        color: 'Branco',
-        swatchHex: '#F5F4F0',
-        price: 289.90,
-        ratingCount: 9,
-        showSwatches: true,
-        badge: 'PALETA OFICIAL',
-        description: 'Moletom canguru na cor Branco com capuz duplo, triângulo minimalista no peito esquerdo e logo completo TAPARIA® nas costas.',
-        photoUrl: OFFICIAL_FLATLAY_SHEET_URL
-      },
-      {
-        id: 111,
-        defaultColor: 'Roxo',
-        name: 'Moletom Canguru Taparia — Roxo',
-        baseTitle: 'Moletom Canguru Taparia',
-        garmentStyle: 'hoodie',
-        modelGender: 'male',
-        category: 'moletom',
-        line: 'Moletons',
-        color: 'Roxo',
-        swatchHex: '#522B72',
-        price: 289.90,
-        ratingCount: 7,
-        showSwatches: true,
-        badge: 'PALETA OFICIAL',
-        description: 'Moletom canguru estruturado na cor Roxo com interior flanelado, triângulo minimalista no peito e assinatura completa TAPARIA® nas costas.',
-        photoUrl: OFFICIAL_FLATLAY_SHEET_URL
-      },
-      {
-        id: 112,
-        defaultColor: 'Branco',
-        name: 'Rashguard Treino Performance — Branco',
-        baseTitle: 'Rashguard Treino Performance',
-        garmentStyle: 'rashguard',
-        modelGender: 'male',
-        category: 'treino',
-        line: 'Roupa de Treino',
-        color: 'Branco',
-        swatchHex: '#F5F4F0',
-        price: 179.90,
-        ratingCount: 6,
-        showSwatches: true,
-        badge: 'PALETA OFICIAL',
-        description: 'Rashguard de compressão manga longa na cor Branco com costuras anatômicas anti-atrito e estampa completa TAPARIA® nas costas.',
-        photoUrl: OFFICIAL_FLATLAY_SHEET_URL
+        id: 'fem-moletom-taparia',
+        section: 'feminina',
+        cutLabel: 'Moletom Canguru • Pós-Treino',
+        baseTitle: 'Moletom Canguru Feminino Taparia',
+        baseColorKey: 'indigo',
+        description: 'Moletom canguru feminino estruturado com capuz duplo, interior flanelado macio, bolso frontal, triângulo minimalista no peito esquerdo e assinatura completa TAPARIA® nas costas.',
+        views: [
+          { label: 'Frente', url: 'https://i.postimg.cc/7GbBnv0T/MOLETOM-INDIGO-JAPONES-FRENTE.jpg' },
+          { label: 'Costas', url: 'https://i.postimg.cc/2b3H7phb/MOLETOM-INDIGO-JAPONES-COSTAS.jpg' },
+          { label: 'Macro',  url: 'https://i.postimg.cc/Fd1PVt3Y/MOLETOM-INDIGO-JAPONES-MACRO-TECIDO.jpg' }
+        ],
+        colorViews: {
+          'branco': [
+            { label: 'Frente', url: 'https://i.postimg.cc/ZBgwffxM/MOLETOM-BRANCO-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/CBtcvvs2/MOLETOM-BRANCO-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/G8NXMMxS/MOLETOM-BRANCO-MACRO-TECIDO.jpg' }
+          ],
+          'azul-royal': [
+            { label: 'Frente', url: 'https://i.postimg.cc/0M3Vtt0W/MOLETOM-AZUL-ROYAL-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/jw9M884M/MOLETON-AZUL-ROYAL-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/KkV099D9/MOLETON-AZUL-ROYAL-MACRO-TECIDO.jpg' }
+          ],
+          'roxo': [
+            { label: 'Frente', url: 'https://i.postimg.cc/YGVdXXzb/MOLETOM-ROXO-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/cg6DBqwk/MOLETOM-ROXO-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/CBdvsykv/MOLETOM-ROXO-MACRO-TECIDO.jpg' }
+          ],
+          'marrom': [
+            { label: 'Frente', url: 'https://i.postimg.cc/DJmCPVLc/MOLETOM-MARROM-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/BLthBWHT/MOLETOM-MARROM-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/mzhdyxCQ/MOLETOM-MARROM-MACRO-TECIDO.jpg' }
+          ],
+          'preto': [
+            { label: 'Frente', url: 'https://i.postimg.cc/phy0JNzs/MOLETOM-PRETO-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/tZ7rN0W2/MOLETOM-PRETO-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/vgDPtRfh/MOLETOM-PRETO-MACRO-TECIDO.jpg' }
+          ],
+          'bege': [
+            { label: 'Frente', url: 'https://i.postimg.cc/TLhkJ8gg/MOLETOM-BEGE-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/r0zhN6xW/MOLETOM-BEGE-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/sQ1n4F7W/MOLETOM-BEGE-MACRO-TECIDO.jpg' }
+          ],
+          'indigo': [
+            { label: 'Frente', url: 'https://i.postimg.cc/7GbBnv0T/MOLETOM-INDIGO-JAPONES-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/2b3H7phb/MOLETOM-INDIGO-JAPONES-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/Fd1PVt3Y/MOLETOM-INDIGO-JAPONES-MACRO-TECIDO.jpg' }
+          ],
+          'terracota': [
+            { label: 'Frente', url: 'https://i.postimg.cc/47n8QCVK/MOLETOM-TERRACOTA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/PpN6QGYq/MOLETOM-TERRACOTA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/qhgmxfyv/MOLETOM-TERRACOTA-MACRO-TECIDO.jpg' }
+          ],
+          'verde-militar': [
+            { label: 'Frente', url: 'https://i.postimg.cc/zLxthDbW/MOLETOM-VERDE-MILITAR-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/kVT1SM6S/MOLETOM-VERDE-MILITAR-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/bGmCnYDS/MOLETOM-VERDE-MILITAR-MACRO-TECIDO.jpg' }
+          ]
+        }
       }
     ];
 
     /* =========================================================================
-       2. MASCOTES OFICIAIS (COM REMOÇÃO AUTOMÁTICA DE FUNDO VIA CANVAS)
+       3. BENEFÍCIOS & RESOLUÇÃO DE FOTOS
        ========================================================================= */
-    const MASCOT_IMAGE_URL = 'https://i.postimg.cc/ZRd7VJDT/Gemini-Generated-Image-1b0hkj1b0hkj1b0h.jpg';
-
     const BENEFITS_SLIDES = [
-      {
-        pose: 'cheer',
-        title: 'ENTREGAMOS NO BRASIL INTEIRO',
-        subtitle: 'Frete grátis acima de R$ 299',
-        grid: { col: 0, row: 1 },
-        spritePos: '2% 50%'
-      },
-      {
-        pose: 'shaka',
-        title: 'MEIOS DE PAGAMENTO',
-        subtitle: '5% OFF no PIX ou até 5x sem juros',
-        grid: { col: 0, row: 0 },
-        spritePos: '2% 2%'
-      },
-      {
-        pose: 'guard',
-        title: 'PRIMEIRA TROCA GRÁTIS',
-        subtitle: 'Troca digital expressa sem burocracia',
-        grid: { col: 1, row: 1 },
-        spritePos: '98% 50%'
-      },
-      {
-        pose: 'fighter',
-        title: 'ACABAMENTO PREMIUM',
-        subtitle: 'Costura reforçada & corte estruturado',
-        grid: { col: 1, row: 0 },
-        spritePos: '98% 2%'
-      }
+      { title: 'ENTREGAMOS NO BRASIL INTEIRO', subtitle: 'Envio rápido e seguro para todo o país', spritePos: '2% 50%' },
+      { title: 'CORES OFICIAIS TAPARIA®', subtitle: 'Paleta completa em todas as modelagens', spritePos: '2% 2%' },
+      { title: 'PRIMEIRA TROCA GRÁTIS', subtitle: 'Troca digital expressa sem burocracia', spritePos: '98% 50%' },
+      { title: 'ACABAMENTO PREMIUM', subtitle: 'Costura reforçada & corte estruturado', spritePos: '98% 2%' }
     ];
-
-    const MASCOT_CUTOUTS = {};
-
-    function extractMascotCell(img, col, row, cols = 2, rows = 3) {
-      const cellW = Math.floor(img.naturalWidth / cols);
-      const cellH = Math.floor(img.naturalHeight / rows);
-      const sx = col * cellW;
-      const sy = row * cellH;
-
-      const canvas = document.createElement('canvas');
-      canvas.width = cellW;
-      canvas.height = cellH;
-      const ctx = canvas.getContext('2d', { willReadFrequently: true });
-      ctx.drawImage(img, sx, sy, cellW, cellH, 0, 0, cellW, cellH);
-
-      const imageData = ctx.getImageData(0, 0, cellW, cellH);
-      const data = imageData.data;
-      const visited = new Uint8Array(cellW * cellH);
-
-      const isBackgroundPixel = (idx) => {
-        const r = data[idx];
-        const g = data[idx + 1];
-        const b = data[idx + 2];
-        const max = Math.max(r, g, b);
-        const min = Math.min(r, g, b);
-        return (r + g + b) / 3 > 215 && (max - min) < 30;
-      };
-
-      const queue = [];
-      const enqueue = (x, y) => {
-        if (x < 0 || x >= cellW || y < 0 || y >= cellH) return;
-        const pos = y * cellW + x;
-        if (visited[pos]) return;
-        if (isBackgroundPixel(pos * 4)) {
-          visited[pos] = 1;
-          queue.push(pos);
-        }
-      };
-
-      for (let x = 0; x < cellW; x++) {
-        enqueue(x, 0);
-        enqueue(x, cellH - 1);
-      }
-      for (let y = 0; y < cellH; y++) {
-        enqueue(0, y);
-        enqueue(cellW - 1, y);
-      }
-
-      let head = 0;
-      while (head < queue.length) {
-        const pos = queue[head++];
-        const x = pos % cellW;
-        const y = (pos - x) / cellW;
-        data[pos * 4 + 3] = 0;
-        if (x > 0) enqueue(x - 1, y);
-        if (x < cellW - 1) enqueue(x + 1, y);
-        if (y > 0) enqueue(x, y - 1);
-        if (y < cellH - 1) enqueue(x, y + 1);
-      }
-
-      let minX = cellW, minY = cellH, maxX = 0, maxY = 0;
-      for (let y = 0; y < cellH; y++) {
-        for (let x = 0; x < cellW; x++) {
-          if (data[(y * cellW + x) * 4 + 3] > 20) {
-            if (x < minX) minX = x;
-            if (x > maxX) maxX = x;
-            if (y < minY) minY = y;
-            if (y > maxY) maxY = y;
-          }
-        }
-      }
-
-      ctx.putImageData(imageData, 0, 0);
-      if (maxX <= minX || maxY <= minY) return canvas.toDataURL('image/png');
-
-      const pad = 6;
-      const cropX = Math.max(0, minX - pad);
-      const cropY = Math.max(0, minY - pad);
-      const cropW = Math.min(cellW - cropX, maxX - minX + pad * 2);
-      const cropH = Math.min(cellH - cropY, maxY - minY + pad * 2);
-
-      const out = document.createElement('canvas');
-      out.width = cropW;
-      out.height = cropH;
-      out.getContext('2d').drawImage(canvas, cropX, cropY, cropW, cropH, 0, 0, cropW, cropH);
-      return out.toDataURL('image/png');
-    }
-
-    function renderMascotVisual(slide, sizeClass = 'w-8 h-8 sm:w-9 sm:h-9') {
-      const cutoutUrl = MASCOT_CUTOUTS[slide.pose];
-      if (cutoutUrl) {
-        return `<img src="${cutoutUrl}" alt="Mascote TAPARIA ${slide.title}" class="${sizeClass} mascot-cutout-light shrink-0" />`;
-      }
-      return `<div class="${sizeClass} mascot-sprite shrink-0" style="background-position: ${slide.spritePos};" role="img" aria-label="Mascote TAPARIA"></div>`;
-    }
 
     function renderBenefitsStrip() {
       const container = document.getElementById('benefits-grid');
@@ -1337,7 +732,7 @@
         <div class="flex items-center gap-12 sm:gap-20 px-6 sm:px-10 shrink-0" ${ariaHidden ? 'aria-hidden="true"' : ''}>
           ${BENEFITS_SLIDES.map((s) => `
             <div class="flex items-center gap-3.5 shrink-0">
-              ${renderMascotVisual(s)}
+              <div class="w-8 h-8 sm:w-9 sm:h-9 mascot-sprite shrink-0" style="background-position: ${s.spritePos};" role="img" aria-label="Mascote TAPARIA"></div>
               <div class="text-left">
                 <div class="font-display font-bold text-xs sm:text-sm tracking-[0.12em] uppercase text-void leading-tight">${s.title}</div>
                 <div class="text-[11px] sm:text-xs text-void/70 mt-0.5">${s.subtitle}</div>
@@ -1349,272 +744,47 @@
       container.innerHTML = buildTrack(false) + buildTrack(true);
     }
 
-    function preloadMascotImage() {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => {
-        try {
-          BENEFITS_SLIDES.forEach((slide) => {
-            MASCOT_CUTOUTS[slide.pose] = extractMascotCell(img, slide.grid.col, slide.grid.row, 2, 3);
-          });
-          renderBenefitsStrip();
-        } catch (err) {
-          renderBenefitsStrip();
-        }
-      };
-      img.onerror = () => renderBenefitsStrip();
-      img.src = MASCOT_IMAGE_URL;
-    }
-
-    /**
-     * Calcula o retângulo exato (em %) de uma peça na prancha oficial de 9 cores.
-     */
-    function getFlatlayBox(garmentStyle, colorLabel) {
-      const sw = COLLECTION_SWATCHES.find((s) => s.label === colorLabel) || COLLECTION_SWATCHES[0];
-      const row = FLATLAY_ROW_BOUNDS[garmentStyle] || FLATLAY_ROW_BOUNDS.heavyweight;
-      const startX = 0.025;
-      const colW = 0.95 / 9;
-      return {
-        x: startX + sw.col * colW,
-        y: row.y,
-        w: colW,
-        h: row.h
-      };
-    }
-
-    /**
-     * Retorna o HTML da fotografia real recortada:
-     * - Usa o DataURL recortado via Canvas quando disponível;
-     * - Caso haja bloqueio CORS, usa recorte responsivo puro em CSS direto da imagem oficial.
-     */
-    function renderOfficialProductMedia(product) {
-      const isModelOriginal =
-        typeof product.sheetIndex === 'number' &&
-        product.color === product.defaultColor;
-
-      if (isModelOriginal) {
-        const sliced = OFFICIAL_CARD_SLICES[product.sheetIndex];
-        if (sliced) {
-          return `<img src="${sliced}" alt="${product.name}" class="w-full h-full object-cover product-photo" />`;
-        }
-        const b = MODEL_SHEET_BOXES[product.sheetIndex];
-        const wPct = (100 / b.w).toFixed(2);
-        const hPct = (100 / b.h).toFixed(2);
-        const leftPct = (-b.x * (100 / b.w)).toFixed(2);
-        const topPct = (-b.y * (100 / b.h)).toFixed(2);
-        return `
-          <div class="relative w-full h-full overflow-hidden bg-[#E8E4DC] product-photo">
-            <img
-              src="${OFFICIAL_CATALOG_SHEET_URL}"
-              alt="${product.name}"
-              style="position:absolute; max-width:none; width:${wPct}%; height:${hPct}%; left:${leftPct}%; top:${topPct}%;"
-            />
-          </div>
-        `;
+    function getProductViewsForColor(product, colorKey) {
+      const key = colorKey || product.baseColorKey;
+      if (product.colorViews && product.colorViews[key]) {
+        return product.colorViews[key];
       }
-
-      const flatKey = `${product.garmentStyle}_${product.color}`;
-      const slicedFlat = OFFICIAL_FLATLAY_SLICES[flatKey];
-      if (slicedFlat) {
-        return `<img src="${slicedFlat}" alt="${product.name}" class="w-full h-full object-contain bg-[#F3EFE8] p-1.5 product-photo" />`;
-      }
-
-      const fb = getFlatlayBox(product.garmentStyle, product.color);
-      const wPct = (100 / fb.w).toFixed(2);
-      const hPct = (100 / fb.h).toFixed(2);
-      const leftPct = (-fb.x * (100 / fb.w)).toFixed(2);
-      const topPct = (-fb.y * (100 / fb.h)).toFixed(2);
-      return `
-        <div class="w-full h-full bg-[#F3EFE8] flex items-center justify-center overflow-hidden p-1.5 product-photo">
-          <div class="relative h-full aspect-[1/2] overflow-hidden">
-            <img
-              src="${OFFICIAL_FLATLAY_SHEET_URL}"
-              alt="${product.name}"
-              style="position:absolute; max-width:none; width:${wPct}%; height:${hPct}%; left:${leftPct}%; top:${topPct}%;"
-            />
-          </div>
-        </div>
-      `;
+      return product.views;
     }
 
-    /**
-     * Retorna a melhor URL de imagem pronta para um produto (Quick View e Sacola).
-     */
-    function getProductResolvedUrl(product) {
-      if (typeof product.sheetIndex === 'number' && product.color === product.defaultColor && OFFICIAL_CARD_SLICES[product.sheetIndex]) {
-        return OFFICIAL_CARD_SLICES[product.sheetIndex];
-      }
-      const flatKey = `${product.garmentStyle}_${product.color}`;
-      if (OFFICIAL_FLATLAY_SLICES[flatKey]) {
-        return OFFICIAL_FLATLAY_SLICES[flatKey];
-      }
-      return typeof product.sheetIndex === 'number' && product.color === product.defaultColor
-        ? OFFICIAL_CATALOG_SHEET_URL
-        : OFFICIAL_FLATLAY_SHEET_URL;
-    }
-
-    /**
-     * Renderiza nos banners (Hero, As Coleções e Categorias) os recortes exatos
-     * dos modelos reais oficiais — eliminando qualquer foto antiga.
-     */
-    function renderOfficialBannerSlots() {
-      document.querySelectorAll('[data-official-slot]').forEach((slot) => {
-        const idx = Number(slot.dataset.officialSlot);
-        const sliced = OFFICIAL_CARD_SLICES[idx];
-        if (sliced) {
-          slot.innerHTML = `<img src="${sliced}" alt="Coleção Oficial TAPARIA®" class="w-full h-full object-cover product-photo" />`;
-          return;
-        }
-        const b = MODEL_SHEET_BOXES[idx];
-        if (!b) return;
-        const wPct = (100 / b.w).toFixed(2);
-        const hPct = (100 / b.h).toFixed(2);
-        const leftPct = (-b.x * (100 / b.w)).toFixed(2);
-        const topPct = (-b.y * (100 / b.h)).toFixed(2);
-        slot.innerHTML = `
-          <div class="relative w-full h-full overflow-hidden product-photo">
-            <img
-              src="${OFFICIAL_CATALOG_SHEET_URL}"
-              alt="Coleção Oficial TAPARIA®"
-              style="position:absolute; max-width:none; width:${wPct}%; height:${hPct}%; left:${leftPct}%; top:${topPct}%;"
-            />
-          </div>
-        `;
-      });
-    }
-
-    /**
-     * Recorta via Canvas os 8 modelos reais originais da imagem oficial do postimg.cc
-     * e atualiza vitrine, mosaico inicial e coleções.
-     */
-    function sliceOfficialCatalogSheet(img) {
-      MODEL_SHEET_BOXES.forEach((b, idx) => {
-        try {
-          const sx = img.naturalWidth * b.x;
-          const sy = img.naturalHeight * b.y;
-          const sw = img.naturalWidth * b.w;
-          const sh = img.naturalHeight * b.h;
-
-          const canvas = document.createElement('canvas');
-          canvas.width = 960;
-          canvas.height = 610;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, 960, 610);
-          OFFICIAL_CARD_SLICES[idx] = canvas.toDataURL('image/jpeg', 0.94);
-        } catch (err) {
-          // Mantém fallback CSS automático
-        }
-      });
-
-      OFFICIAL_SHEET_LOADED = true;
-
-      PRODUCTS.forEach((p) => {
-        if (typeof p.sheetIndex === 'number' && OFFICIAL_CARD_SLICES[p.sheetIndex]) {
-          p.photoUrl = OFFICIAL_CARD_SLICES[p.sheetIndex];
-        }
-      });
-
-      renderOfficialBannerSlots();
-      renderCatalog();
-      updateCartUI();
-    }
-
-    /**
-     * Recorta via Canvas cada uma das 9 cores originais (Camiseta, Moletom e Rashguard)
-     * da prancha oficial do postimg.cc.
-     */
-    function sliceOfficialFlatlaySheet(img) {
-      const styles = ['heavyweight', 'babylook', 'hoodie', 'rashguard'];
-      styles.forEach((style) => {
-        COLLECTION_SWATCHES.forEach((sw) => {
-          try {
-            const fb = getFlatlayBox(style, sw.label);
-            const sx = img.naturalWidth * fb.x;
-            const sy = img.naturalHeight * fb.y;
-            const swPx = img.naturalWidth * fb.w;
-            const shPx = img.naturalHeight * fb.h;
-
-            const canvas = document.createElement('canvas');
-            canvas.width = 520;
-            canvas.height = 680;
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#F3EFE8';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            // Desenha preservando proporção real da peça (Frente + Costas da prancha)
-            const scale = Math.min((canvas.width - 20) / swPx, (canvas.height - 20) / shPx);
-            const dw = swPx * scale;
-            const dh = shPx * scale;
-            const dx = (canvas.width - dw) / 2;
-            const dy = (canvas.height - dh) / 2;
-            ctx.drawImage(img, sx, sy, swPx, shPx, dx, dy, dw, dh);
-
-            OFFICIAL_FLATLAY_SLICES[`${style}_${sw.label}`] = canvas.toDataURL('image/jpeg', 0.93);
-          } catch (err) {
-            // Mantém fallback CSS automático
-          }
-        });
-      });
-
-      OFFICIAL_FLATLAY_LOADED = true;
-      PRODUCTS.forEach((p) => {
-        if (typeof p.sheetIndex !== 'number') {
-          const url = getProductResolvedUrl(p);
-          if (url) p.photoUrl = url;
-        }
-      });
-      renderCatalog();
-      updateCartUI();
-    }
-
-    function openColorChartModal() {
-      document.getElementById('color-chart-modal')?.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeColorChartModal() {
-      document.getElementById('color-chart-modal')?.classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    /**
-     * Carrega automaticamente as 2 imagens oficiais da TAPARIA® hospedadas no postimg.cc.
-     */
-    function preloadTapariaGarments() {
-      const sheetImg = new Image();
-      sheetImg.crossOrigin = 'anonymous';
-      sheetImg.onload = () => sliceOfficialCatalogSheet(sheetImg);
-      sheetImg.src = OFFICIAL_CATALOG_SHEET_URL;
-
-      const flatImg = new Image();
-      flatImg.crossOrigin = 'anonymous';
-      flatImg.onload = () => sliceOfficialFlatlaySheet(flatImg);
-      flatImg.src = OFFICIAL_FLATLAY_SHEET_URL;
+    function getImmediatePhotoSrc(product, viewIndex, colorKey) {
+      const effectiveColor = colorKey || product.baseColorKey;
+      const viewsList = getProductViewsForColor(product, effectiveColor);
+      const view = viewsList[viewIndex] || viewsList[0];
+      return view.url;
     }
 
     /* =========================================================================
-       3. ESTADO DA LOJA (FILTROS, VER MAIS, FAVORITOS, SACOLA)
+       4. ESTADO DA LOJA E RENDERIZAÇÃO DA VITRINE
        ========================================================================= */
     const state = {
-      category: 'all',
-      line: 'all',
       search: '',
       onlyFavorites: false,
-      showAllProducts: false,
       favorites: [],
       cart: [],
-      selectedSizes: {},
-      cardSide: {},
-      quickViewId: null,
-      quickViewSize: 'G'
+      cardState: {},
+      tabProductId: null,
+      tabColorKey: 'branco',
+      tabViewIndex: 0,
+      tabSize: 'M',
+      tabZoomed: false
     };
 
-    const INITIAL_VISIBLE_COUNT = 8; // 2 fileiras de 4 peças (os 8 modelos em destaque da imagem)
-    const SIZES = ['PP', 'P', 'M', 'G', 'GG'];
-    const FREE_SHIPPING_THRESHOLD = 299;
-
-    const formatBRL = (value) =>
-      value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    function getCardState(product) {
+      if (!state.cardState[product.id]) {
+        state.cardState[product.id] = {
+          colorKey: product.baseColorKey,
+          viewIndex: 0,
+          size: 'M'
+        };
+      }
+      return state.cardState[product.id];
+    }
 
     function showToast(message) {
       const toast = document.getElementById('toast');
@@ -1625,40 +795,124 @@
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => {
         toast.classList.add('translate-y-20', 'opacity-0');
-      }, 2800);
+      }, 2600);
     }
 
-    function updateFilterStyles() {
-      document.querySelectorAll('.cat-btn').forEach((btn) => {
-        const active = btn.dataset.cat === state.category;
-        btn.className = active
-          ? 'cat-btn px-4 py-2 rounded-full text-xs font-display font-semibold uppercase tracking-[0.14em] transition-all bg-void text-cotton shadow-md'
-          : 'cat-btn px-4 py-2 rounded-full text-xs font-display font-semibold uppercase tracking-[0.14em] transition-all bg-void/5 text-void/75 hover:bg-void/10 hover:text-void';
-      });
+    function renderProductCard(p) {
+      const cs = getCardState(p);
+      const sw = getColorByKey(cs.colorKey);
+      const viewsList = getProductViewsForColor(p, cs.colorKey);
+      const view = viewsList[cs.viewIndex] || viewsList[0];
+      const immediateSrc = getImmediatePhotoSrc(p, cs.viewIndex, cs.colorKey);
+      const isFav = state.favorites.includes(p.id);
 
-      document.querySelectorAll('.line-btn').forEach((btn) => {
-        const active = btn.dataset.line === state.line;
-        btn.className = active
-          ? 'line-btn px-3.5 py-1.5 rounded-full text-[11px] font-display font-semibold uppercase tracking-[0.14em] transition-all bg-terracotta text-white shadow-sm'
-          : 'line-btn px-3.5 py-1.5 rounded-full text-[11px] font-display font-semibold uppercase tracking-[0.14em] transition-all bg-void/5 text-void/75 hover:bg-terracotta/15 hover:text-terracotta';
-      });
+      return `
+        <article
+          onclick="openProductTab('${p.id}', '${cs.colorKey}', ${cs.viewIndex})"
+          class="product-card group cursor-pointer flex flex-col bg-white rounded-2xl border border-void/10 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden"
+          <div class="relative overflow-hidden aspect-[4/5] w-full bg-[#EAE3D7]">
+            <img
+              id="card-img-${p.id}"
+              src="${immediateSrc}"
+              alt="${p.baseTitle} — ${sw.label}"
+              loading="eager"
+              decoding="sync"
+              referrerpolicy="no-referrer"
+              class="w-full h-full object-cover object-top product-photo"
+            />
+
+            <!-- Badge da Cor Oficial -->
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-void/80 text-cotton text-[10px] font-display font-bold uppercase tracking-[0.14em] backdrop-blur-md">
+              ${sw.label}
+            </span>
+
+            <!-- Favoritar -->
+            <button
+              onclick="event.stopPropagation(); toggleFavorite('${p.id}')"
+              class="absolute top-3 right-3 w-8 h-8 rounded-full backdrop-blur-md flex items-center justify-center transition-all ${isFav ? 'bg-terracotta text-white' : 'bg-void/60 text-cotton hover:bg-terracotta'}"
+              aria-label="Favoritar ${p.baseTitle}"
+            >
+              ${isFav ? '♥' : '♡'}
+            </button>
+
+            <!-- Troca Rápida de Ângulo (Frente / Costas / Macro) -->
+            <div onclick="event.stopPropagation()" class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1 bg-void/85 backdrop-blur-md p-1 rounded-full">
+                ${viewsList.map((v, idx) => `
+                  <button
+                    onclick="setCardAngle('${p.id}', ${idx})"
+                    class="px-2.5 py-1 rounded-full text-[10px] font-display font-semibold uppercase tracking-wider transition-colors ${cs.viewIndex === idx ? 'bg-terracotta text-white' : 'text-cotton/80 hover:text-white'}"
+                  >${v.label}</button>
+                `).join('')}
+              </div>
+
+              <span class="px-3 py-1.5 rounded-full bg-void/85 group-hover:bg-terracotta text-white text-[10px] font-display font-semibold uppercase tracking-wider transition-colors">
+                Abrir Peça →
+              </span>
+            </div>
+          </div>
+
+          <!-- Corpo do Card -->
+          <div class="p-4 flex flex-col flex-1 justify-between">
+            <div>
+              <p class="text-[10px] font-display font-semibold uppercase tracking-[0.16em] text-terracotta">${p.cutLabel}</p>
+              <h3 class="font-display font-bold text-base text-void group-hover:text-terracotta transition-colors mt-0.5 leading-snug">
+                ${p.baseTitle} — ${sw.label}
+              </h3>
+
+              <!-- Paleta das 9 Cores Oficiais -->
+              <div onclick="event.stopPropagation()" class="mt-3 pt-3 border-t border-void/10">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[10px] font-display font-bold uppercase tracking-wider text-void/60">Cores Oficiais</span>
+                  <span class="text-[10px] font-display font-bold text-void">${sw.label}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${ALL_COLORS.map((c) => {
+                    const active = cs.colorKey === c.key;
+                    return `
+                      <button
+                        onclick="setCardColor('${p.id}', '${c.key}')"
+                        title="${c.label}"
+                        class="w-5 h-5 rounded-full border transition-transform ${active ? 'ring-2 ring-offset-1 ring-terracotta border-void scale-110' : 'border-void/30 hover:scale-110'}"
+                        style="background-color: ${c.hex};"
+                        aria-label="Cor ${c.label}"
+                      ></button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Botão Abrir Visualização -->
+            <div class="mt-4 pt-3 border-t border-void/10 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-void/65 font-medium">${view.label} • 9 cores disponíveis</span>
+              <button
+                onclick="event.stopPropagation(); openProductTab('${p.id}', '${cs.colorKey}', ${cs.viewIndex})"
+                class="px-3.5 py-2 rounded-full bg-void hover:bg-terracotta text-cotton text-[10px] font-display font-semibold uppercase tracking-[0.14em] transition-colors"
+              >
+                Ver Detalhes
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
     }
 
     function renderCatalog() {
-      updateFilterStyles();
-      const grid = document.getElementById('catalog-grid');
+      const gridFem = document.getElementById('grid-feminina');
+      const gridMasc = document.getElementById('grid-masculina');
       const banner = document.getElementById('active-filter-banner');
       const bannerText = document.getElementById('active-filter-text');
-      if (!grid) return;
+      if (!gridFem || !gridMasc) return;
 
       const filtered = PRODUCTS.filter((p) => {
-        if (state.category !== 'all' && p.category !== state.category) return false;
-        if (state.line !== 'all' && p.line !== state.line) return false;
         if (state.onlyFavorites && !state.favorites.includes(p.id)) return false;
         if (state.search.trim()) {
           const q = state.search.toLowerCase();
-          const haystack = `${p.name} ${p.line} ${p.color} ${p.category}`.toLowerCase();
-          if (!haystack.includes(q)) return false;
+          const cs = getCardState(p);
+          const sw = getColorByKey(cs.colorKey);
+          const hay = `${p.baseTitle} ${p.cutLabel} ${sw.label} ${p.section} ${ALL_COLORS.map((c) => c.label).join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
         }
         return true;
       });
@@ -1672,201 +926,220 @@
         banner.classList.add('hidden');
       }
 
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full py-16 text-center">
-            <p class="font-display font-bold text-lg text-void">Nenhuma peça encontrada com esse filtro.</p>
-            <button onclick="resetAllFilters()" class="mt-4 px-5 py-2.5 rounded-full bg-terracotta text-white text-xs font-display uppercase tracking-widest">Ver todas as peças</button>
-          </div>
+      const femItems = filtered.filter((p) => p.section === 'feminina');
+      const mascItems = filtered.filter((p) => p.section === 'masculina');
+
+      gridFem.innerHTML = femItems.length
+        ? femItems.map(renderProductCard).join('')
+        : `<div class="col-span-full py-10 text-center bg-white/70 rounded-2xl border border-void/10 text-sm text-void/70">Nenhuma peça feminina encontrada para este filtro.</div>`;
+
+      gridMasc.innerHTML = mascItems.length
+        ? mascItems.map(renderProductCard).join('')
+        : `<div class="col-span-full py-12 text-center bg-white/70 rounded-2xl border border-dashed border-void/20 px-6">
+            <p class="font-display font-bold text-base text-void">Seção Masculina pronta para cadastro</p>
+            <p class="text-xs text-void/65 mt-1">Assim que você enviar as fotos e especificações das peças masculinas, elas aparecerão organizadas aqui.</p>
+          </div>`;
+    }
+
+    function setCardColor(productId, colorKey) {
+      const p = PRODUCTS.find((item) => item.id === productId);
+      if (!p) return;
+      const cs = getCardState(p);
+      cs.colorKey = colorKey;
+      renderCatalog();
+    }
+
+    function setCardAngle(productId, viewIndex) {
+      const p = PRODUCTS.find((item) => item.id === productId);
+      if (!p) return;
+      const cs = getCardState(p);
+      cs.viewIndex = viewIndex;
+      renderCatalog();
+    }
+
+    /* =========================================================================
+       5. ABA DEDICADA DE VISUALIZAÇÃO AMPLA DA PEÇA
+       ========================================================================= */
+    function openProductTab(productId, colorKey, viewIndex = 0) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const cs = getCardState(product);
+      state.tabProductId = product.id;
+      state.tabColorKey = colorKey || cs.colorKey || product.baseColorKey;
+      state.tabViewIndex = typeof viewIndex === 'number' ? viewIndex : cs.viewIndex;
+      state.tabSize = cs.size || 'M';
+      state.tabZoomed = false;
+
+      document.getElementById('vitrine')?.classList.add('hidden');
+      document.getElementById('product-detail-tab')?.classList.remove('hidden');
+      document.getElementById('pt-size-guide')?.classList.add('hidden');
+
+      renderProductTab();
+      document.getElementById('product-detail-tab')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function closeProductTab() {
+      state.tabProductId = null;
+      state.tabZoomed = false;
+      document.getElementById('product-detail-tab')?.classList.add('hidden');
+      document.getElementById('vitrine')?.classList.remove('hidden');
+      renderCatalog();
+    }
+
+    function navigateProductTab(delta) {
+      const idx = PRODUCTS.findIndex((p) => p.id === state.tabProductId);
+      if (idx === -1) return;
+      const nextIdx = (idx + delta + PRODUCTS.length) % PRODUCTS.length;
+      const next = PRODUCTS[nextIdx];
+      const cs = getCardState(next);
+      openProductTab(next.id, cs.colorKey, 0);
+    }
+
+    function selectTabColor(colorKey) {
+      state.tabColorKey = colorKey;
+      if (state.tabProductId) {
+        const p = PRODUCTS.find((item) => item.id === state.tabProductId);
+        if (p) getCardState(p).colorKey = colorKey;
+      }
+      renderProductTab();
+    }
+
+    function selectTabAngle(viewIndex) {
+      state.tabViewIndex = viewIndex;
+      if (state.tabProductId) {
+        const p = PRODUCTS.find((item) => item.id === state.tabProductId);
+        if (p) getCardState(p).viewIndex = viewIndex;
+      }
+      renderProductTab();
+    }
+
+    function selectTabSize(sz) {
+      state.tabSize = sz;
+      if (state.tabProductId) {
+        const p = PRODUCTS.find((item) => item.id === state.tabProductId);
+        if (p) getCardState(p).size = sz;
+      }
+      renderProductTab();
+    }
+
+    function toggleStageZoom() {
+      state.tabZoomed = !state.tabZoomed;
+      const stage = document.getElementById('pt-stage');
+      const btn = document.getElementById('pt-zoom-btn');
+      if (!stage || !btn) return;
+      if (state.tabZoomed) {
+        stage.classList.add('stage-zoomed');
+        btn.textContent = 'Zoom −';
+      } else {
+        stage.classList.remove('stage-zoomed');
+        btn.textContent = 'Zoom +';
+      }
+    }
+
+    function toggleTabSizeGuide() {
+      const box = document.getElementById('pt-size-guide');
+      const content = document.getElementById('pt-size-guide-content');
+      const product = PRODUCTS.find((p) => p.id === state.tabProductId);
+      if (!box || !content || !product) return;
+
+      box.classList.toggle('hidden');
+      content.innerHTML = product.section === 'feminina'
+        ? `
+          <div class="grid grid-cols-3 font-display font-bold text-terracotta pb-1.5 border-b border-void/10"><span>Tamanho</span><span>Busto</span><span>Comprimento</span></div>
+          <div class="grid grid-cols-3 py-1 border-b border-void/5"><span>PP</span><span>42 cm</span><span>58 cm</span></div>
+          <div class="grid grid-cols-3 py-1 border-b border-void/5"><span>P</span><span>45 cm</span><span>60 cm</span></div>
+          <div class="grid grid-cols-3 py-1 border-b border-void/5"><span>M</span><span>48 cm</span><span>62 cm</span></div>
+          <div class="grid grid-cols-3 py-1 border-b border-void/5"><span>G</span><span>51 cm</span><span>64 cm</span></div>
+          <div class="grid grid-cols-3 pt-1"><span>GG</span><span>54 cm</span><span>66 cm</span></div>
+        `
+        : `
+          <div class="grid grid-cols-3 font-display font-bold text-terracotta pb-1.5 border-b border-void/10"><span>Tamanho</span><span>Largura</span><span>Comprimento</span></div>
+          <div class="grid grid-cols-3 py-1 border-b border-void/5"><span>PP</span><span>53 cm</span><span>71 cm</span></div>
+          <div class="grid grid-cols-3 py-1 border-b border-void/5"><span>P</span><span>56 cm</span><span>73 cm</span></div>
+          <div class="grid grid-cols-3 py-1 border-b border-void/5"><span>M</span><span>59 cm</span><span>75 cm</span></div>
+          <div class="grid grid-cols-3 py-1 border-b border-void/5"><span>G</span><span>62 cm</span><span>78 cm</span></div>
+          <div class="grid grid-cols-3 pt-1"><span>GG</span><span>65 cm</span><span>80 cm</span></div>
         `;
-        document.getElementById('catalog-more-wrap')?.classList.add('hidden');
-        return;
-      }
+    }
 
-      const visibleItems = state.showAllProducts
-        ? filtered
-        : filtered.slice(0, INITIAL_VISIBLE_COUNT);
+    function renderProductTab() {
+      const product = PRODUCTS.find((p) => p.id === state.tabProductId);
+      if (!product) return;
 
-      const moreWrap = document.getElementById('catalog-more-wrap');
-      const moreBtn = document.getElementById('catalog-more-btn');
-      if (moreWrap && moreBtn) {
-        if (filtered.length > INITIAL_VISIBLE_COUNT) {
-          moreWrap.classList.remove('hidden');
-          const remaining = filtered.length - INITIAL_VISIBLE_COUNT;
-          moreBtn.textContent = state.showAllProducts
-            ? 'Mostrar menos peças ↑'
-            : `Ver mais peças (+${remaining}) ↓`;
-        } else {
-          moreWrap.classList.add('hidden');
-        }
-      }
+      const requestedColor = state.tabColorKey;
+      const requestedView = state.tabViewIndex;
+      const sw = getColorByKey(requestedColor);
+      const viewsList = getProductViewsForColor(product, requestedColor);
+      const currentView = viewsList[requestedView] || viewsList[0];
 
-      grid.innerHTML = visibleItems.map((p) => {
-        const isFav = state.favorites.includes(p.id);
-        const chosenSize = state.selectedSizes[p.id] || 'G';
-        const isModelView = typeof p.sheetIndex === 'number' && p.color === p.defaultColor;
+      document.getElementById('pt-breadcrumb-section').textContent = product.section === 'feminina' ? 'Seção Feminina' : 'Seção Masculina';
+      document.getElementById('pt-breadcrumb-name').textContent = `${product.baseTitle} (${sw.label})`;
+      document.getElementById('pt-section-tag').textContent = product.section === 'feminina' ? 'Seção Feminina' : 'Seção Masculina';
+      document.getElementById('pt-cut-tag').textContent = product.cutLabel;
+      document.getElementById('pt-title').textContent = `${product.baseTitle} — ${sw.label}`;
+      document.getElementById('pt-desc').textContent = product.description;
+      document.getElementById('pt-color-pill').textContent = `${sw.label} • ${currentView.label}`;
+      document.getElementById('pt-selected-color-label').textContent = sw.label;
 
+      // Cardápio Completo das 9 Cores Oficiais
+      document.getElementById('pt-all-colors').innerHTML = ALL_COLORS.map((c) => {
+        const active = requestedColor === c.key;
         return `
-          <article class="product-card group flex flex-col bg-white rounded-2xl border border-void/10 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
-            <!-- Fotografia Real Original dos Modelos / Peça Oficial -->
-            <div onclick="openQuickView(${p.id})" class="relative cursor-pointer overflow-hidden aspect-[16/10] bg-[#E8E4DC]">
-              ${renderOfficialProductMedia(p)}
-
-              <!-- Selo NOVO -->
-              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-void/80 text-cotton text-[9px] font-display font-bold uppercase tracking-[0.16em] backdrop-blur-md">
-                ${p.badge}
-              </span>
-
-              <!-- Botão Favoritar -->
-              <button
-                onclick="event.stopPropagation(); toggleFavorite(${p.id})"
-                class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full backdrop-blur-md flex items-center justify-center transition-all ${isFav ? 'bg-terracotta text-white' : 'bg-void/55 text-cotton hover:bg-terracotta'}"
-                aria-label="Favoritar ${p.name}"
-              >
-                ${isFav ? '♥' : '♡'}
-              </button>
-
-              <!-- Atalho Quick Shop / Espiar no Hover -->
-              <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between opacity-0 translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
-                <span class="px-2.5 py-0.5 rounded-full bg-void/80 text-cotton text-[10px] font-display uppercase tracking-wider">${isModelView ? 'Frente & Costas' : 'Peça Oficial • 9 Cores'}</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-terracotta text-white text-[10px] font-display font-semibold uppercase tracking-wider">Quick Shop / Espiar</span>
-              </div>
-            </div>
-
-            <!-- Informações fiéis à vitrine da imagem -->
-            <div class="p-3.5 sm:p-4 flex flex-col flex-1 justify-between">
-              <div>
-                <div class="flex items-start justify-between gap-2">
-                  <h3 onclick="openQuickView(${p.id})" class="cursor-pointer font-display font-bold text-[13px] text-void hover:text-terracotta transition-colors leading-snug">
-                    ${p.name}
-                  </h3>
-                  <span class="shrink-0 font-display font-bold text-[13px] text-void">${formatBRL(p.price)}</span>
-                </div>
-
-                <!-- Avaliações em estrelas -->
-                <div class="flex items-center gap-1 mt-1">
-                  <span class="text-amber-500 text-xs tracking-tight">★★★★★</span>
-                  <span class="text-[11px] text-void/60">(${p.ratingCount || 5})</span>
-                </div>
-
-                <!-- Paleta oficial de 9 cores clicáveis (4 principais em destaque + demais) -->
-                <div class="flex flex-wrap items-center gap-1.5 mt-2.5" aria-label="Selecionar cor">
-                  ${COLLECTION_SWATCHES.map((sw, idx) => {
-                    const isSelected = p.color === sw.label;
-                    const divider = idx === 4 ? '<span class="w-px h-3.5 bg-void/20 mx-0.5" aria-hidden="true"></span>' : '';
-                    const sizeClass = sw.primary ? 'w-[18px] h-[18px]' : 'w-3.5 h-3.5 opacity-90';
-                    return `${divider}
-                      <button
-                        onclick="selectProductColor(${p.id}, '${sw.label}')"
-                        title="${sw.label}${sw.primary ? ' (Cor Principal)' : ''}"
-                        class="${sizeClass} rounded-full border transition-transform ${isSelected ? 'ring-2 ring-offset-1 ring-void border-void scale-110 opacity-100' : 'border-void/30 hover:scale-110 hover:opacity-100'}"
-                        style="background-color: ${sw.hex};"
-                        aria-label="Cor ${sw.label}"
-                      ></button>
-                    `;
-                  }).join('')}
-                </div>
-              </div>
-
-              <div class="mt-3.5 pt-3 border-t border-void/10 space-y-2">
-                <div class="flex items-center gap-1">
-                  ${SIZES.map((sz) => `
-                    <button
-                      onclick="selectCardSize(${p.id}, '${sz}')"
-                      class="flex-1 py-1 rounded text-[10px] font-display font-semibold transition-all ${chosenSize === sz ? 'bg-void text-cotton' : 'bg-void/5 text-void/70 hover:bg-void/15'}"
-                    >${sz}</button>
-                  `).join('')}
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <button
-                    onclick="addToCart(${p.id}, '${chosenSize}')"
-                    class="flex-1 py-2 rounded-full bg-void hover:bg-terracotta text-cotton text-[10px] font-display font-semibold uppercase tracking-[0.14em] transition-colors"
-                  >
-                    Adicionar
-                  </button>
-                  <button
-                    onclick="openQuickView(${p.id})"
-                    class="px-2.5 py-2 rounded-full border border-void/20 hover:border-terracotta text-void hover:text-terracotta text-[10px] font-display font-semibold uppercase transition-colors"
-                  >
-                    Detalhes
-                  </button>
-                </div>
-              </div>
-            </div>
-          </article>
+          <button
+            onclick="selectTabColor('${c.key}')"
+            class="flex items-center gap-2 px-3 py-2 rounded-xl border text-left transition-all ${active ? 'border-terracotta bg-terracotta/10 text-void font-bold shadow-sm' : 'border-void/15 bg-white hover:border-void/40 text-void/80'}"
+          >
+            <span class="w-4 h-4 rounded-full border border-void/30 shrink-0" style="background-color: ${c.hex};"></span>
+            <span class="text-xs font-display truncate">${c.label}</span>
+          </button>
         `;
       }).join('');
+
+      // Tamanhos
+      document.getElementById('pt-sizes').innerHTML = SIZES.map((sz) => `
+        <button
+          onclick="selectTabSize('${sz}')"
+          class="py-2.5 rounded-xl text-xs font-display font-bold transition-all ${state.tabSize === sz ? 'bg-void text-cotton shadow-sm' : 'bg-[#F4EFE6] text-void/75 hover:bg-void/15'}"
+        >${sz}</button>
+      `).join('');
+
+      // Favorito
+      const favBtn = document.getElementById('pt-fav-btn');
+      const isFav = state.favorites.includes(product.id);
+      favBtn.textContent = isFav ? '♥' : '♡';
+      favBtn.className = isFav
+        ? 'px-4 py-3.5 rounded-full bg-terracotta border border-terracotta text-white text-lg flex items-center justify-center transition-colors'
+        : 'px-4 py-3.5 rounded-full border border-void/20 hover:border-terracotta text-void text-lg flex items-center justify-center transition-colors';
+
+      // Miniaturas dos 3 Ângulos Reais
+      document.getElementById('pt-thumbs').innerHTML = viewsList.map((v, idx) => {
+        const active = idx === requestedView;
+        const src = getImmediatePhotoSrc(product, idx, requestedColor);
+        return `
+          <button
+            onclick="selectTabAngle(${idx})"
+            class="group flex flex-col items-center rounded-xl overflow-hidden border-2 transition-all bg-[#EAE3D7] ${active ? 'border-terracotta shadow-md scale-[1.02]' : 'border-void/10 opacity-80 hover:opacity-100'}"
+          >
+            <div class="w-full aspect-[4/5] overflow-hidden">
+              <img src="${src}" alt="${v.label}" decoding="async" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+            </div>
+            <span class="w-full py-1 text-center text-[10px] font-display font-bold uppercase tracking-wider ${active ? 'bg-terracotta text-white' : 'bg-white text-void'}">
+              ${v.label}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      // Foto Principal
+      const mainImg = document.getElementById('pt-main-photo');
+      mainImg.src = getImmediatePhotoSrc(product, requestedView, requestedColor);
+      mainImg.alt = `${product.baseTitle} — ${sw.label} (${currentView.label})`;
     }
 
-    function selectProductColor(productId, colorLabel) {
-      const product = PRODUCTS.find((p) => p.id === productId);
-      const swatch = COLLECTION_SWATCHES.find((s) => s.label === colorLabel);
-      if (!product || !swatch) return;
-
-      product.color = swatch.label;
-      product.swatchHex = swatch.hex;
-      product.photoUrl = getProductResolvedUrl(product);
-      if (product.baseTitle) {
-        product.name = `${product.baseTitle} — ${swatch.label}`;
-      }
-      renderCatalog();
-    }
-
-    function filterByCategory(cat) {
-      state.category = cat;
-      state.line = 'all';
-      state.onlyFavorites = false;
-      state.showAllProducts = false;
-      renderCatalog();
-    }
-
-    function filterByLine(line) {
-      state.line = line;
-      state.category = 'all';
-      state.onlyFavorites = false;
-      state.showAllProducts = false;
-      renderCatalog();
-    }
-
-    function jumpToLine(line) {
-      state.category = 'all';
-      state.line = line;
-      state.onlyFavorites = false;
-      state.showAllProducts = false;
-      renderCatalog();
-      document.getElementById('vitrine')?.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function jumpToCategory(cat) {
-      state.category = cat;
-      state.line = 'all';
-      state.onlyFavorites = false;
-      state.showAllProducts = false;
-      renderCatalog();
-      document.getElementById('vitrine')?.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function resetAllFilters() {
-      state.category = 'all';
-      state.line = 'all';
-      state.search = '';
-      state.onlyFavorites = false;
-      state.showAllProducts = false;
-      const input = document.getElementById('search-input');
-      if (input) input.value = '';
-      renderCatalog();
-    }
-
-    function toggleShowAllProducts() {
-      state.showAllProducts = !state.showAllProducts;
-      renderCatalog();
-    }
-
-    function selectCardSize(productId, size) {
-      state.selectedSizes[productId] = size;
-      renderCatalog();
-    }
-
+    /* =========================================================================
+       6. FAVORITOS, BUSCA E SACOLA
+       ========================================================================= */
     function toggleFavorite(productId) {
       const idx = state.favorites.indexOf(productId);
       if (idx >= 0) {
@@ -1876,20 +1149,17 @@
         state.favorites.push(productId);
         showToast('Peça salva nos seus favoritos.');
       }
-      updateFavBadge();
+      const badge = document.getElementById('fav-badge');
+      if (badge) {
+        badge.textContent = state.favorites.length;
+        badge.classList.toggle('hidden', state.favorites.length === 0);
+      }
       renderCatalog();
-      if (state.quickViewId === productId) updateQuickViewFavBtn();
+      if (state.tabProductId === productId) renderProductTab();
     }
 
-    function updateFavBadge() {
-      const badge = document.getElementById('fav-badge');
-      if (!badge) return;
-      if (state.favorites.length > 0) {
-        badge.textContent = state.favorites.length;
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-      }
+    function toggleFavoriteFromTab() {
+      if (state.tabProductId) toggleFavorite(state.tabProductId);
     }
 
     function toggleFavoritesFilter() {
@@ -1897,9 +1167,9 @@
         showToast('Clique no coração de uma peça para salvar nos favoritos.');
         return;
       }
+      closeProductTab();
       state.onlyFavorites = !state.onlyFavorites;
       renderCatalog();
-      document.getElementById('vitrine')?.scrollIntoView({ behavior: 'smooth' });
     }
 
     function toggleSearchBar() {
@@ -1912,6 +1182,7 @@
     }
 
     function handleSearch(val) {
+      closeProductTab();
       state.search = val;
       state.onlyFavorites = false;
       renderCatalog();
@@ -1924,175 +1195,61 @@
       renderCatalog();
     }
 
+    function resetAllFilters() {
+      state.search = '';
+      state.onlyFavorites = false;
+      const input = document.getElementById('search-input');
+      if (input) input.value = '';
+      renderCatalog();
+    }
+
     function toggleMobileMenu() {
       document.getElementById('mobile-menu')?.classList.toggle('hidden');
     }
 
-    /* =========================================================================
-       4. QUICK VIEW MODAL (PREÇOS + MACRO TECIDO)
-       ========================================================================= */
-    function openQuickView(productId) {
-      const product = PRODUCTS.find((p) => p.id === productId);
+    function addFromProductTab() {
+      const product = PRODUCTS.find((p) => p.id === state.tabProductId);
       if (!product) return;
+      const sw = getColorByKey(state.tabColorKey);
+      const photoUrl = getImmediatePhotoSrc(product, 0, state.tabColorKey);
 
-      state.quickViewId = productId;
-      state.quickViewSize = state.selectedSizes[productId] || 'G';
-
-      const pixPrice = product.price * 0.95;
-      const installment = product.price / 5;
-
-      const stage = document.getElementById('qv-media-stage');
-      if (stage) {
-        stage.innerHTML = `<div class="w-full aspect-[16/10] sm:h-full sm:aspect-auto overflow-hidden">${renderOfficialProductMedia(product)}</div>`;
-      }
-      setMacroMode(false);
-
-      document.getElementById('qv-line').textContent = product.line;
-      document.getElementById('qv-color').textContent = product.color;
-      document.getElementById('qv-title').textContent = product.name;
-      document.getElementById('qv-desc').textContent = product.description;
-      document.getElementById('qv-pix-price').textContent = formatBRL(pixPrice);
-      document.getElementById('qv-full-price').textContent = formatBRL(product.price);
-      document.getElementById('qv-installment').textContent = formatBRL(installment);
-
-      renderQuickViewSizes();
-      updateQuickViewFavBtn();
-
-      document.getElementById('qv-size-guide').classList.add('hidden');
-      document.getElementById('quickview-modal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeQuickView() {
-      document.getElementById('quickview-modal').classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    function setMacroMode(isMacro) {
-      const stage = document.getElementById('qv-media-stage');
-      const btnStudio = document.getElementById('qv-btn-studio');
-      const btnMacro = document.getElementById('qv-btn-macro');
-      if (!stage || !btnStudio || !btnMacro) return;
-
-      if (isMacro) {
-        stage.classList.add('macro-active');
-        btnMacro.className = 'px-3.5 py-1.5 rounded-full text-[11px] font-display font-semibold uppercase tracking-wider bg-terracotta text-white transition-all';
-        btnStudio.className = 'px-3.5 py-1.5 rounded-full text-[11px] font-display font-semibold uppercase tracking-wider bg-void/85 text-cotton border border-cotton/20 hover:border-terracotta transition-all';
-      } else {
-        stage.classList.remove('macro-active');
-        btnStudio.className = 'px-3.5 py-1.5 rounded-full text-[11px] font-display font-semibold uppercase tracking-wider bg-terracotta text-white transition-all';
-        btnMacro.className = 'px-3.5 py-1.5 rounded-full text-[11px] font-display font-semibold uppercase tracking-wider bg-void/85 text-cotton border border-cotton/20 hover:border-terracotta transition-all';
-      }
-    }
-
-    function renderQuickViewSizes() {
-      const container = document.getElementById('qv-sizes');
-      if (!container) return;
-      container.innerHTML = SIZES.map((sz) => `
-        <button
-          onclick="selectQuickViewSize('${sz}')"
-          class="py-2 rounded-lg text-xs font-display font-bold transition-all ${state.quickViewSize === sz ? 'bg-terracotta text-white' : 'bg-void-deep border border-cotton/15 text-cotton/80 hover:border-terracotta'}"
-        >${sz}</button>
-      `).join('');
-    }
-
-    function selectQuickViewSize(sz) {
-      state.quickViewSize = sz;
-      renderQuickViewSizes();
-    }
-
-    function toggleSizeGuide() {
-      document.getElementById('qv-size-guide')?.classList.toggle('hidden');
-    }
-
-    function updateQuickViewFavBtn() {
-      const btn = document.getElementById('qv-fav-btn');
-      if (!btn) return;
-      const isFav = state.favorites.includes(state.quickViewId);
-      btn.textContent = isFav ? '♥' : '♡';
-      btn.className = isFav
-        ? 'w-12 h-12 rounded-full bg-terracotta border border-terracotta text-white flex items-center justify-center transition-colors'
-        : 'w-12 h-12 rounded-full border border-cotton/20 hover:border-terracotta text-cotton flex items-center justify-center transition-colors';
-    }
-
-    function toggleFavoriteFromQV() {
-      if (state.quickViewId) toggleFavorite(state.quickViewId);
-    }
-
-    function addFromQuickView() {
-      if (!state.quickViewId) return;
-      addToCart(state.quickViewId, state.quickViewSize);
-      closeQuickView();
-    }
-
-    /* =========================================================================
-       5. SACOLA LATERAL (FRETE GRÁTIS R$ 299 + PIX 5% OFF + COMBO)
-       ========================================================================= */
-    function addToCart(productId, size = 'G') {
-      const product = PRODUCTS.find((p) => p.id === productId);
-      if (!product) return;
-
-      const existing = state.cart.find((item) => item.id === productId && item.size === size);
+      const existing = state.cart.find(
+        (item) => item.id === product.id && item.colorKey === state.tabColorKey && item.size === state.tabSize
+      );
       if (existing) {
         existing.qty += 1;
       } else {
         state.cart.push({
           id: product.id,
-          name: product.name,
-          color: product.color,
-          price: product.price,
-          photoUrl: getProductResolvedUrl(product),
-          size,
+          name: `${product.baseTitle} — ${sw.label}`,
+          colorKey: state.tabColorKey,
+          colorLabel: sw.label,
+          size: state.tabSize,
+          photoUrl,
           qty: 1
         });
       }
 
       updateCartUI();
-      showToast(`${product.name} (${size}) adicionada à sacola!`);
-    }
-
-    function addComboBundle() {
-      addToCart(107, 'G');
-      addToCart(102, 'G');
-      openCartDrawer();
-      showToast('Combo Heavyweight Azul Royal + Moletom Índigo Japonês adicionado com Frete Grátis!');
+      showToast(`${product.baseTitle} (${sw.label} • ${state.tabSize}) adicionada à sacola!`);
     }
 
     function updateQty(index, delta) {
       if (!state.cart[index]) return;
       state.cart[index].qty += delta;
-      if (state.cart[index].qty <= 0) {
-        state.cart.splice(index, 1);
-      }
+      if (state.cart[index].qty <= 0) state.cart.splice(index, 1);
       updateCartUI();
     }
 
     function updateCartUI() {
       const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
-      const subtotal = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      const pixTotal = subtotal * 0.95;
 
       const badge = document.getElementById('cart-badge');
       const drawerCount = document.getElementById('drawer-count');
+      const totalQtyEl = document.getElementById('cart-total-qty');
       if (badge) badge.textContent = totalItems;
       if (drawerCount) drawerCount.textContent = totalItems;
-
-      const subtotalEl = document.getElementById('cart-subtotal');
-      const pixEl = document.getElementById('cart-pix-total');
-      if (subtotalEl) subtotalEl.textContent = formatBRL(subtotal);
-      if (pixEl) pixEl.textContent = formatBRL(pixTotal);
-
-      // Barra de progresso Frete Grátis R$ 299,00
-      const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
-      const pct = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
-      const shipText = document.getElementById('free-shipping-text');
-      const shipBar = document.getElementById('free-shipping-bar');
-      if (shipBar) shipBar.style.width = `${pct}%`;
-      if (shipText) {
-        shipText.innerHTML = remaining === 0 && subtotal > 0
-          ? '<strong class="text-terracotta-bright">Parabéns!</strong> Você desbloqueou <strong>Frete Grátis</strong> para todo o Brasil.'
-          : `Faltam <strong class="text-terracotta-bright">${formatBRL(remaining)}</strong> para desbloquear <strong>Frete Grátis</strong>.`;
-      }
+      if (totalQtyEl) totalQtyEl.textContent = `${totalItems} ${totalItems === 1 ? 'peça' : 'peças'}`;
 
       const list = document.getElementById('cart-items-list');
       if (!list) return;
@@ -2101,30 +1258,23 @@
         list.innerHTML = `
           <div class="h-full flex flex-col items-center justify-center text-center py-12">
             <p class="font-display font-bold text-base text-cotton">Sua sacola está vazia</p>
-            <p class="text-xs text-cotton/60 mt-1 max-w-xs">Escolha suas peças na vitrine para liberar 5% OFF no PIX e Frete Grátis acima de R$ 299.</p>
+            <p class="text-xs text-cotton/60 mt-1 max-w-xs">Abra uma peça na vitrine, escolha a cor oficial e o tamanho para adicionar aqui.</p>
             <button onclick="closeCartDrawer()" class="mt-5 px-5 py-2.5 rounded-full bg-terracotta text-white text-xs font-display uppercase tracking-widest">Explorar Vitrine</button>
           </div>
         `;
         return;
       }
 
-      list.innerHTML = state.cart.map((item, idx) => {
-        const prod = PRODUCTS.find((p) => p.id === item.id);
-        const thumbHtml = prod
-          ? renderOfficialProductMedia({ ...prod, color: item.color })
-          : `<img src="${item.photoUrl}" alt="${item.name}" class="w-full h-full object-cover" />`;
-
-        return `
+      list.innerHTML = state.cart.map((item, idx) => `
         <div class="flex gap-3.5 bg-void-deep/80 border border-cotton/10 rounded-xl p-3">
-          <div class="w-16 h-20 rounded-lg overflow-hidden shrink-0 bg-[#F3EFE8]">
-            ${thumbHtml}
+          <div class="w-16 h-20 rounded-lg overflow-hidden shrink-0 bg-[#EAE3D7]">
+            <img src="${item.photoUrl}" alt="${item.name}" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
           </div>
           <div class="flex-1 min-w-0">
             <h4 class="font-display font-bold text-xs text-cotton leading-snug truncate">${item.name}</h4>
-            <p class="text-[11px] text-cotton/60 mt-0.5">${item.color} • Tam. ${item.size}</p>
-            <div class="mt-2 flex items-center justify-between">
-              <span class="font-display font-bold text-xs text-terracotta-bright">${formatBRL(item.price * item.qty)}</span>
-              <div class="flex items-center gap-2 bg-void rounded-full border border-cotton/15 px-2 py-0.5 text-xs">
+            <p class="text-[11px] text-cotton/65 mt-0.5">${item.colorLabel} • Tam. ${item.size}</p>
+            <div class="mt-2.5 flex items-center justify-end">
+              <div class="flex items-center gap-2 bg-void rounded-full border border-cotton/15 px-2.5 py-0.5 text-xs">
                 <button onclick="updateQty(${idx}, -1)" class="text-cotton/75 hover:text-terracotta px-1">−</button>
                 <span class="font-semibold text-cotton">${item.qty}</span>
                 <button onclick="updateQty(${idx}, 1)" class="text-cotton/75 hover:text-terracotta px-1">+</button>
@@ -2132,8 +1282,7 @@
             </div>
           </div>
         </div>
-      `;
-      }).join('');
+      `).join('');
     }
 
     function openCartDrawer() {
@@ -2148,29 +1297,16 @@
 
     function handleCheckout() {
       if (state.cart.length === 0) {
-        showToast('Adicione pelo menos uma peça antes de finalizar.');
+        showToast('Adicione pelo menos uma peça antes de enviar sua seleção.');
         return;
       }
-      showToast('Pedido encaminhado para o checkout seguro (PIX 5% OFF / Cartão 5x).');
+      showToast('Seleção de peças registrada com sucesso!');
     }
 
-    function handleNewsletter(e) {
-      e.preventDefault();
-      const input = document.getElementById('newsletter-email');
-      if (input) input.value = '';
-      showToast('Bem-vindo ao Clã TAPARIA®! Você receberá os próximos lançamentos.');
-    }
-
-    /* =========================================================================
-       6. INICIALIZAÇÃO SEGURA NO WINDOW ONLOAD
-       ========================================================================= */
     window.onload = function () {
-      renderOfficialBannerSlots();
+      renderBenefitsStrip();
       renderCatalog();
       updateCartUI();
-      renderBenefitsStrip();
-      preloadMascotImage();
-      preloadTapariaGarments();
     };
   </script>
 </body>
