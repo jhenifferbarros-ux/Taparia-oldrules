@@ -194,6 +194,14 @@
       </a>
 
       <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="openFolderUploadModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigojp hover:bg-terracotta border border-cotton/20 text-cotton text-[11px] font-display font-semibold uppercase tracking-[0.12em] transition-all" title="Carregar pasta completa de fotos originais em 4K">
+          <svg class="w-4 h-4 text-terracotta-bright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
+          </svg>
+          <span>Subir Pasta 4K</span>
+          <span id="hd-count-badge" class="hidden bg-terracotta text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+
         <button onclick="toggleSearchBar()" class="p-2 text-cotton/85 hover:text-terracotta transition-colors" aria-label="Buscar peças">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.35-5.15a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
@@ -287,6 +295,22 @@
   <!-- 5. VITRINE PRINCIPAL (SEÇÃO FEMININA + SEÇÃO MASCULINA) -->
   <main id="vitrine" class="cotton-surface py-12 sm:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-8">
+
+      <!-- Barra de Status das Fotos Originais 4K (aparece ao carregar arquivos) -->
+      <div id="hd-status-banner" class="hidden mb-6 flex flex-wrap items-center justify-between gap-3 bg-indigojp text-cotton px-4 py-3 rounded-xl text-xs shadow-md">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="hd-status-text" class="font-medium"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="hd-folder-input" class="cursor-pointer px-3 py-1.5 rounded-full bg-cotton/15 hover:bg-cotton/25 text-[10px] font-display font-bold uppercase tracking-wider transition-colors">
+            + Adicionar Mais Fotos
+          </label>
+          <button onclick="clearLocalHdCache()" class="px-3 py-1.5 rounded-full bg-void/40 hover:bg-terracotta text-[10px] font-display font-bold uppercase tracking-wider transition-colors">
+            Restaurar Links
+          </button>
+        </div>
+      </div>
 
       <!-- Banner de Filtro Ativo -->
       <div id="active-filter-banner" class="hidden mb-8 flex items-center justify-between bg-void/5 px-4 py-3 rounded-xl text-xs text-void/85">
@@ -500,6 +524,47 @@
   <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-void border border-terracotta/60 text-cotton px-5 py-3 rounded-xl shadow-2xl text-xs font-display tracking-wide flex items-center gap-2.5">
     <span class="w-2 h-2 rounded-full bg-terracotta"></span>
     <span id="toast-message"></span>
+  </div>
+
+  <!-- MODAL SUBIR PASTA / FOTOS ORIGINAIS 4K -->
+  <div id="folder-upload-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeFolderUploadModal()">
+    <div class="w-full max-w-lg bg-void border border-cotton/15 rounded-2xl p-6 sm:p-8 shadow-2xl text-cotton space-y-5">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="text-[10px] font-display font-bold uppercase tracking-[0.2em] text-terracotta">Carregamento Local em 4K</span>
+          <h3 class="font-display font-bold text-xl text-cotton mt-1">Subir Pasta de Fotos Originais</h3>
+        </div>
+        <button onclick="closeFolderUploadModal()" class="w-8 h-8 rounded-full border border-cotton/15 text-cotton/75 hover:text-terracotta flex items-center justify-center">✕</button>
+      </div>
+
+      <p class="text-xs text-cotton/75 leading-relaxed">
+        Selecione a <strong>pasta inteira</strong> (ou vários arquivos de uma vez) com as suas fotos nomeadas (<code class="text-terracotta-bright">BABY-LOOK-...</code>, <code class="text-terracotta-bright">RASGUARD-...</code>, <code class="text-terracotta-bright">MOLETOM-...</code>). O sistema identifica automaticamente a peça, a cor e o ângulo (Frente, Costas e Macro) em resolução 4K nativa.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+        <label class="cursor-pointer flex flex-col items-center justify-center gap-2 p-5 rounded-xl bg-terracotta hover:bg-terracotta-bright text-white text-center transition-all shadow-lg shadow-terracotta/25">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
+          </svg>
+          <span class="font-display font-bold text-xs uppercase tracking-wider">Selecionar Pasta Inteira</span>
+          <span class="text-[10px] text-white/85">Lê todas as subpastas juntas</span>
+          <input type="file" webkitdirectory directory multiple accept="image/*" onchange="handleLocalFolderFiles(this.files)" class="hidden" />
+        </label>
+
+        <label class="cursor-pointer flex flex-col items-center justify-center gap-2 p-5 rounded-xl bg-indigojp hover:bg-indigojp-light border border-cotton/20 text-cotton text-center transition-all">
+          <svg class="w-7 h-7 text-terracotta-bright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span class="font-display font-bold text-xs uppercase tracking-wider">Selecionar Várias Fotos</span>
+          <span class="text-[10px] text-cotton/70">Ctrl+A na galeria / pasta</span>
+          <input type="file" multiple accept="image/*" onchange="handleLocalFolderFiles(this.files)" class="hidden" />
+        </label>
+      </div>
+
+      <div id="folder-upload-status" class="text-xs text-cotton/70 bg-void-deep/90 border border-cotton/10 rounded-xl p-3.5">
+        Nenhuma pasta local carregada ainda.
+      </div>
+    </div>
   </div>
 
   <script>
@@ -752,11 +817,104 @@
       return product.views;
     }
 
+    // Mapa em memória de fotos originais 4K carregadas pelo usuário (Jeito 2)
+    const LOCAL_HD_OVERRIDES = {};
+
+    function normalizeFileKey(rawName) {
+      return String(rawName || '')
+        .toUpperCase()
+        .replace(/^.*[\\/]/, '')
+        .replace(/\.[A-Z0-9]+$/, '')
+        .replace(/RASHGUARD/g, 'RASGUARD')
+        .replace(/MOLETON/g, 'MOLETOM')
+        .replace(/JAPONES-/g, '')
+        .replace(/-JAPONES/g, '')
+        .replace(/VER-MILITAR/g, 'VERDE-MILITAR')
+        .replace(/MACRO-PROCESSO/g, 'MACRO-TECIDO')
+        .replace(/FRENTE-ROXA/g, 'ROXA-FRENTE')
+        .replace(/[^A-Z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+
+    function handleLocalHdBatch(fileList) {
+      if (!fileList || fileList.length === 0) return;
+
+      // Indexa todos os slots de URLs existentes no catálogo pelo nome normalizado
+      const catalogIndex = {};
+      PRODUCTS.forEach((prod) => {
+        if (prod.colorViews) {
+          Object.values(prod.colorViews).forEach((viewsArr) => {
+            viewsArr.forEach((v) => {
+              const norm = normalizeFileKey(v.url);
+              if (!catalogIndex[norm]) catalogIndex[norm] = [];
+              catalogIndex[norm].push(v.url);
+            });
+          });
+        }
+      });
+
+      let matchedSlots = 0;
+      let matchedFiles = 0;
+
+      Array.from(fileList).forEach((file) => {
+        if (!file.type.startsWith('image/')) return;
+        const normFile = normalizeFileKey(file.name);
+        const targetUrls = catalogIndex[normFile];
+        if (targetUrls && targetUrls.length > 0) {
+          const blobUrl = URL.createObjectURL(file);
+          targetUrls.forEach((origUrl) => {
+            LOCAL_HD_OVERRIDES[origUrl] = blobUrl;
+            matchedSlots++;
+          });
+          matchedFiles++;
+        }
+      });
+
+      const totalMatched = Object.keys(LOCAL_HD_OVERRIDES).length;
+      const badge = document.getElementById('hd-counter-badge');
+      const statusBanner = document.getElementById('hd-status-banner');
+      const statusText = document.getElementById('hd-status-text');
+
+      if (badge) {
+        badge.textContent = totalMatched;
+        badge.classList.toggle('hidden', totalMatched === 0);
+      }
+
+      if (statusBanner && statusText && totalMatched > 0) {
+        statusBanner.classList.remove('hidden');
+        statusText.textContent = `${totalMatched} de 81 fotos da vitrine atualizadas para resolução 4K original sem compressão!`;
+      }
+
+      renderCatalog();
+      if (state.tabProductId) renderProductTab();
+      updateCartUI();
+
+      if (matchedFiles > 0) {
+        showToast(`${matchedFiles} foto(s) original(is) em 4K vinculada(s) automaticamente!`);
+      } else {
+        showToast('Nenhum arquivo correspondeu aos nomes (ex: BABY-LOOK-BRANCA-FRENTE.jpg).');
+      }
+    }
+
+    function clearLocalHdCache() {
+      Object.values(LOCAL_HD_OVERRIDES).forEach((u) => {
+        try { URL.revokeObjectURL(u); } catch (e) {}
+      });
+      Object.keys(LOCAL_HD_OVERRIDES).forEach((k) => delete LOCAL_HD_OVERRIDES[k]);
+      document.getElementById('hd-counter-badge')?.classList.add('hidden');
+      document.getElementById('hd-status-banner')?.classList.add('hidden');
+      const input = document.getElementById('hd-folder-input');
+      if (input) input.value = '';
+      renderCatalog();
+      if (state.tabProductId) renderProductTab();
+      showToast('Links originais restaurados.');
+    }
+
     function getImmediatePhotoSrc(product, viewIndex, colorKey) {
       const effectiveColor = colorKey || product.baseColorKey;
       const viewsList = getProductViewsForColor(product, effectiveColor);
       const view = viewsList[viewIndex] || viewsList[0];
-      return view.url;
+      return LOCAL_HD_OVERRIDES[view.url] || view.url;
     }
 
     /* =========================================================================
@@ -768,12 +926,117 @@
       favorites: [],
       cart: [],
       cardState: {},
+      localPhotoMap: {},
       tabProductId: null,
       tabColorKey: 'branco',
       tabViewIndex: 0,
       tabSize: 'M',
       tabZoomed: false
     };
+
+    function openFolderUploadModal() {
+      document.getElementById('folder-upload-modal')?.classList.remove('hidden');
+    }
+
+    function closeFolderUploadModal() {
+      document.getElementById('folder-upload-modal')?.classList.add('hidden');
+    }
+
+    function normalizeFileToken(rawName) {
+      return rawName
+        .toUpperCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/\.[A-Z0-9]+$/, '')
+        .replace(/RASHGUARD/g, 'RASGUARD')
+        .replace(/MOLETON/g, 'MOLETOM')
+        .replace(/VER-MILITAR/g, 'VERDE-MILITAR')
+        .replace(/JAPONES-INDIGO/g, 'INDIGO')
+        .replace(/INDIGO-JAPONES/g, 'INDIGO')
+        .replace(/MACRO-PROCESSO/g, 'MACRO-TECIDO')
+        .replace(/[^A-Z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+
+    function detectFileSlot(fileName) {
+      const norm = normalizeFileToken(fileName);
+
+      let productId = null;
+      if (norm.includes('BABY-LOOK')) productId = 'fem-babylook-taparia';
+      else if (norm.includes('RASGUARD')) productId = 'fem-rashguard-taparia';
+      else if (norm.includes('MOLETOM')) productId = 'fem-moletom-taparia';
+      if (!productId) return null;
+
+      let colorKey = null;
+      if (norm.includes('AZUL-ROYAL') || norm.includes('ROYAL')) colorKey = 'azul-royal';
+      else if (norm.includes('VERDE-MILITAR') || norm.includes('MILITAR')) colorKey = 'verde-militar';
+      else if (norm.includes('BRANC')) colorKey = 'branco';
+      else if (norm.includes('ROX')) colorKey = 'roxo';
+      else if (norm.includes('MARROM')) colorKey = 'marrom';
+      else if (norm.includes('PRET')) colorKey = 'preto';
+      else if (norm.includes('BEGE')) colorKey = 'bege';
+      else if (norm.includes('INDIGO')) colorKey = 'indigo';
+      else if (norm.includes('TERRACOTA')) colorKey = 'terracota';
+      if (!colorKey) return null;
+
+      let viewIndex = 0;
+      if (norm.includes('COSTAS')) viewIndex = 1;
+      else if (norm.includes('MACRO')) viewIndex = 2;
+      else if (norm.includes('FRENTE')) viewIndex = 0;
+
+      return { productId, colorKey, viewIndex };
+    }
+
+    function handleLocalFolderFiles(fileList) {
+      if (!fileList || fileList.length === 0) return;
+
+      let matched = 0;
+      Array.from(fileList).forEach((file) => {
+        if (!file.type.startsWith('image/')) return;
+        const slot = detectFileSlot(file.name);
+        if (!slot) return;
+
+        const key = `${slot.productId}::${slot.colorKey}::${slot.viewIndex}`;
+        if (state.localPhotoMap[key]) {
+          URL.revokeObjectURL(state.localPhotoMap[key]);
+        }
+        state.localPhotoMap[key] = URL.createObjectURL(file);
+        matched += 1;
+      });
+
+      const totalLoaded = Object.keys(state.localPhotoMap).length;
+      const badge = document.getElementById('hd-count-badge');
+      if (badge) {
+        badge.textContent = totalLoaded;
+        badge.classList.toggle('hidden', totalLoaded === 0);
+      }
+
+      const statusEl = document.getElementById('folder-upload-status');
+      if (statusEl) {
+        statusEl.innerHTML = matched > 0
+          ? `<strong class="text-terracotta-bright">${matched} fotos 4K vinculadas agora!</strong> Total ativo na vitrine: <strong>${totalLoaded} imagens</strong> em resolução original.`
+          : `<span class="text-terracotta-bright">Nenhuma imagem correspondeu aos nomes esperados.</span> Verifique se os arquivos contêm BABY-LOOK, RASGUARD ou MOLETOM + a cor no nome.`;
+      }
+
+      renderCatalog();
+      if (state.tabProductId) renderProductTab();
+
+      if (matched > 0) {
+        closeFolderUploadModal();
+        showToast(`${matched} fotos 4K carregadas direto da sua pasta!`);
+      }
+    }
+
+    function getImmediatePhotoSrc(product, viewIndex, colorKey) {
+      const effectiveColor = colorKey || product.baseColorKey;
+      const localKey = `${product.id}::${effectiveColor}::${viewIndex}`;
+      if (state.localPhotoMap[localKey]) {
+        return state.localPhotoMap[localKey];
+      }
+      const viewsList = getProductViewsForColor(product, effectiveColor);
+      const view = viewsList[viewIndex] || viewsList[0];
+      return view.url;
+    }
 
     function getCardState(product) {
       if (!state.cardState[product.id]) {
@@ -810,6 +1073,7 @@
         <article
           onclick="openProductTab('${p.id}', '${cs.colorKey}', ${cs.viewIndex})"
           class="product-card group cursor-pointer flex flex-col bg-white rounded-2xl border border-void/10 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden"
+        >
           <div class="relative overflow-hidden aspect-[4/5] w-full bg-[#EAE3D7]">
             <img
               id="card-img-${p.id}"
